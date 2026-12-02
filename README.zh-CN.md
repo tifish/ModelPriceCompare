@@ -2,74 +2,73 @@
 
 [English](README.md) | [中文](README.zh-CN.md) | 交互式网页（可排序、按提供方筛选）：[tifish.github.io/ModelPriceCompare](https://tifish.github.io/ModelPriceCompare/)
 
-生成日期：2026-12-01
+生成日期：2026-12-03
 
-所有价格统一为人民币约价 / 1M tokens。主表统一采用海外 API 美元价格，按 `1 USD = 6.6770 CNY` 近似换算。倍率按每个价格类别分别计算，以该类别中最便宜的模型作为 `1.00x`：Xiaomi MiMo-V2.6-Flash 为缓存命中和输出基准（美元 0.0028 和 0.28），GPT-6 Luna（短上下文）与 Claude Haiku 5.5（短上下文）并列输入基准（美元 0.10）。
+所有价格统一为人民币约价 / 1M tokens。主表统一采用海外 API 美元价格，按 `1 USD = 6.6542 CNY` 近似换算。倍率按每个价格类别分别计算，以该类别中最便宜的模型作为 `1.00x`：Xiaomi MiMo-V2.6-Flash 为缓存命中和输出基准（美元 0.0028 和 0.28），GPT-6 Luna（短上下文）与 Claude Haiku 5.5（短上下文）并列输入基准（美元 0.10）。
 
 | 提供方 | 模型 | 命中倍率 | 输入缓存命中 | 未命中倍率 | 输入缓存未命中 | 输出倍率 | 输出 | 价格口径 |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| OpenAI | GPT-6 Astra（长上下文） | 714.29x | ¥13.35 | 200.00x | ¥133.54 | 267.86x | ¥500.78 | Standard API >272K input tokens |
-| xAI | Grok 4.7（长上下文） | 357.14x | ¥6.68 | 40.00x | ¥26.71 | 42.86x | ¥80.12 | Standard global API >=200K input tokens |
-| xAI | Grok 4.6（长上下文） | 357.14x | ¥6.68 | 40.00x | ¥26.71 | 42.86x | ¥80.12 | Standard global API >=200K input tokens |
-| Anthropic | Claude Fable 5 | 357.14x | ¥6.68 | 100.00x | ¥66.77 | 178.57x | ¥333.85 | Standard Claude API global routing |
-| Anthropic | Claude Mythos 5 | 357.14x | ¥6.68 | 100.00x | ¥66.77 | 178.57x | ¥333.85 | Standard Claude API global routing limited availability |
-| OpenAI | GPT-5.5（长上下文） | 357.14x | ¥6.68 | 100.00x | ¥66.77 | 160.71x | ¥300.47 | Standard API >272K input tokens |
-| OpenAI | GPT-6 Astra（短上下文） | 357.14x | ¥6.68 | 100.00x | ¥66.77 | 178.57x | ¥333.85 | Standard API <=272K input tokens |
-| OpenAI | GPT-5.6 Sol（长上下文） | 285.71x | ¥5.34 | 80.00x | ¥53.42 | 107.14x | ¥200.31 | Standard API promotional price >272K input tokens |
-| OpenAI | GPT-6.2 Astra（长上下文） | 285.71x | ¥5.34 | 160.00x | ¥106.83 | 214.29x | ¥400.62 | Standard API >272K input tokens |
-| xAI | Grok 4.5（长上下文） | 214.29x | ¥4.01 | 40.00x | ¥26.71 | 42.86x | ¥80.12 | Standard global API >=200K input tokens |
-| xAI | Grok 4.7（短上下文） | 178.57x | ¥3.34 | 20.00x | ¥13.35 | 21.43x | ¥40.06 | Standard global API <200K input tokens |
-| xAI | Grok 4.6（短上下文） | 178.57x | ¥3.34 | 20.00x | ¥13.35 | 21.43x | ¥40.06 | Standard global API <200K input tokens |
-| Anthropic | Claude Opus 4.7 | 178.57x | ¥3.34 | 50.00x | ¥33.39 | 89.29x | ¥166.93 | Standard Claude API global routing |
-| Anthropic | Claude Opus 4.8 | 178.57x | ¥3.34 | 50.00x | ¥33.39 | 89.29x | ¥166.93 | Standard Claude API global routing |
-| Anthropic | Claude Opus 5 | 178.57x | ¥3.34 | 50.00x | ¥33.39 | 89.29x | ¥166.93 | Standard Claude API global routing |
-| OpenAI | GPT-5.4（长上下文） | 178.57x | ¥3.34 | 50.00x | ¥33.39 | 80.36x | ¥150.23 | Standard API >272K input tokens |
-| OpenAI | GPT-5.5（短上下文） | 178.57x | ¥3.34 | 50.00x | ¥33.39 | 107.14x | ¥200.31 | Standard API <=272K input tokens |
-| OpenAI | GPT-6 Sol（长上下文） | 142.86x | ¥2.67 | 40.00x | ¥26.71 | 53.57x | ¥100.16 | Standard API >272K input tokens |
-| OpenAI | GPT-5.6 Sol（短上下文） | 142.86x | ¥2.67 | 40.00x | ¥26.71 | 71.43x | ¥133.54 | Standard API promotional price <=272K input tokens |
-| OpenAI | GPT-5.6 Terra（长上下文） | 142.86x | ¥2.67 | 40.00x | ¥26.71 | 64.29x | ¥120.19 | Standard API >272K input tokens |
-| OpenAI | GPT-6.2 Astra（短上下文） | 142.86x | ¥2.67 | 80.00x | ¥53.42 | 142.86x | ¥267.08 | Standard API <=272K input tokens |
-| xAI | Grok 4.5（短上下文） | 107.14x | ¥2.00 | 20.00x | ¥13.35 | 21.43x | ¥40.06 | Standard global API <200K input tokens |
-| Z.AI | GLM-5.3 | 92.86x | ¥1.74 | 14.00x | ¥9.35 | 15.71x | ¥29.38 | Standard API |
-| OpenAI | GPT-5.4（短上下文） | 89.29x | ¥1.67 | 25.00x | ¥16.69 | 53.57x | ¥100.16 | Standard API <=272K input tokens |
-| Anthropic | Claude Fable 5.1 | 89.29x | ¥1.67 | 100.00x | ¥66.77 | 178.57x | ¥333.85 | Standard Claude API global routing |
-| Anthropic | Claude Mythos 5.1 | 89.29x | ¥1.67 | 100.00x | ¥66.77 | 178.57x | ¥333.85 | Standard Claude API global routing |
-| Anthropic | Claude Opus 5.5 | 71.43x | ¥1.34 | 40.00x | ¥26.71 | 71.43x | ¥133.54 | Standard Claude API global routing |
-| OpenAI | GPT-6 Sol（短上下文） | 71.43x | ¥1.34 | 20.00x | ¥13.35 | 35.71x | ¥66.77 | Standard API <=272K input tokens |
-| Anthropic | Claude Sonnet 5 | 71.43x | ¥1.34 | 20.00x | ¥13.35 | 35.71x | ¥66.77 | Standard Claude API global routing |
-| OpenAI | GPT-5.6 Terra（短上下文） | 71.43x | ¥1.34 | 20.00x | ¥13.35 | 42.86x | ¥80.12 | Standard API <=272K input tokens |
-| OpenAI | GPT-6.1 Sol（长上下文） | 71.43x | ¥1.34 | 40.00x | ¥26.71 | 53.57x | ¥100.16 | Standard API >272K input tokens |
-| Moonshot AI / Kimi | Kimi K3.1 Pro | 71.43x | ¥1.34 | 20.00x | ¥13.35 | 35.71x | ¥66.77 | Standard API |
-| Moonshot AI / Kimi | Kimi K3.1 Pro Highspeed | 71.43x | ¥1.34 | 40.00x | ¥26.71 | 71.43x | ¥133.54 | Standard API |
-| Anthropic | Claude Fable 5.2 | 71.43x | ¥1.34 | 80.00x | ¥53.42 | 142.86x | ¥267.08 | Standard Claude API global routing |
-| Anthropic | Claude Mythos 5.2 | 71.43x | ¥1.34 | 80.00x | ¥53.42 | 142.86x | ¥267.08 | Standard Claude API global routing limited availability |
-| OpenAI | GPT-6.2 Sol（长上下文） | 71.43x | ¥1.34 | 40.00x | ¥26.71 | 53.57x | ¥100.16 | Standard API >272K input tokens |
-| Google | Gemini 4 Neon | 53.57x | ¥1.00 | 30.00x | ¥20.03 | 53.57x | ¥100.16 | Standard paid tier |
-| Anthropic | Claude Sonnet 5.5 | 35.71x | ¥0.67 | 20.00x | ¥13.35 | 35.71x | ¥66.77 | Standard Claude API global routing |
-| OpenAI | GPT-6.1 Sol（短上下文） | 35.71x | ¥0.67 | 20.00x | ¥13.35 | 35.71x | ¥66.77 | Standard API <=272K input tokens |
-| Google | Gemini 4 Argon | 35.71x | ¥0.67 | 20.00x | ¥13.35 | 35.71x | ¥66.77 | Standard paid tier introductory price through 2026-11-30 |
-| OpenAI | GPT-6.1 Terra（长上下文） | 35.71x | ¥0.67 | 20.00x | ¥13.35 | 26.79x | ¥50.08 | Standard API >272K input tokens |
-| Google | Gemini 4 Carbon | 35.71x | ¥0.67 | 20.00x | ¥13.35 | 35.71x | ¥66.77 | Standard paid tier introductory price through 2026-11-30 |
-| OpenAI | GPT-6.2 Sol（短上下文） | 35.71x | ¥0.67 | 20.00x | ¥13.35 | 35.71x | ¥66.77 | Standard API <=272K input tokens |
-| OpenAI | GPT-5.4 Mini | 26.79x | ¥0.50 | 7.50x | ¥5.01 | 16.07x | ¥30.05 | Standard API short context |
-| Z.AI | GLM-5.3-FlashX | 26.79x | ¥0.50 | 3.70x | ¥2.47 | 4.46x | ¥8.35 | Standard API |
-| Z.AI | GLM-5.3-FlashX-Legal | 26.79x | ¥0.50 | 3.70x | ¥2.47 | 4.46x | ¥8.35 | Standard API |
-| Google | Gemini 4 Hydrogen | 26.79x | ¥0.50 | 15.00x | ¥10.02 | 26.79x | ¥50.08 | Standard paid tier |
-| Anthropic | Claude Haiku 5.5（长上下文） | 17.86x | ¥0.33 | 5.00x | ¥3.34 | 8.93x | ¥16.69 | Standard Claude API global routing >100K input tokens |
-| OpenAI | GPT-6.1 Terra（短上下文） | 17.86x | ¥0.33 | 10.00x | ¥6.68 | 17.86x | ¥33.39 | Standard API <=272K input tokens |
-| OpenAI | GPT-5.6 Luna（长上下文） | 14.29x | ¥0.27 | 4.00x | ¥2.67 | 6.43x | ¥12.02 | Standard API >272K input tokens |
-| Xiaomi MiMo | Xiaomi MiMo-V2.6-Pro-UltraSpeed | 12.86x | ¥0.24 | 43.50x | ¥29.04 | 31.07x | ¥58.09 | Overseas real-time API |
-| Z.AI | GLM-5.3-Flash | 10.71x | ¥0.20 | 1.50x | ¥1.00 | 1.79x | ¥3.34 | Standard API list price |
-| OpenAI | GPT-6 Luna（长上下文） | 7.14x | ¥0.13 | 2.00x | ¥1.34 | 2.68x | ¥5.01 | Standard API >272K input tokens |
-| OpenAI | GPT-5.6 Luna（短上下文） | 7.14x | ¥0.13 | 2.00x | ¥1.34 | 4.29x | ¥8.01 | Standard API <=272K input tokens |
-| OpenAI | GPT-6 Luna（短上下文） | 3.57x | ¥0.07 | 1.00x | ¥0.67 | 1.79x | ¥3.34 | Standard API <=272K input tokens |
-| Anthropic | Claude Haiku 5.5（短上下文） | 3.57x | ¥0.07 | 1.00x | ¥0.67 | 1.79x | ¥3.34 | Standard Claude API global routing <=100K input tokens |
-| DeepSeek | DeepSeek V4.1 Flash (peak) | 2.14x | ¥0.04 | 3.00x | ¥2.00 | 4.29x | ¥8.01 | Standard API peak |
-| Xiaomi MiMo | Xiaomi MiMo-V2.6-Pro | 1.29x | ¥0.02 | 4.35x | ¥2.90 | 3.11x | ¥5.81 | Overseas real-time API |
-| DeepSeek | DeepSeek V4.1 Flash (off-peak) | 1.07x | ¥0.02 | 1.50x | ¥1.00 | 2.14x | ¥4.01 | Standard API off-peak |
-| Xiaomi MiMo | Xiaomi MiMo-V2.6-Flash | 1.00x | ¥0.02 | 1.40x | ¥0.93 | 1.00x | ¥1.87 | Overseas real-time API |
+| OpenAI | GPT-6 Astra（长上下文） | 714.29x | ¥13.31 | 200.00x | ¥133.08 | 267.86x | ¥499.07 | Standard API >272K input tokens |
+| xAI | Grok 4.7（长上下文） | 357.14x | ¥6.65 | 40.00x | ¥26.62 | 42.86x | ¥79.85 | Standard global API >=200K input tokens |
+| xAI | Grok 4.6（长上下文） | 357.14x | ¥6.65 | 40.00x | ¥26.62 | 42.86x | ¥79.85 | Standard global API >=200K input tokens |
+| Anthropic | Claude Fable 5 | 357.14x | ¥6.65 | 100.00x | ¥66.54 | 178.57x | ¥332.71 | Standard Claude API global routing |
+| Anthropic | Claude Mythos 5 | 357.14x | ¥6.65 | 100.00x | ¥66.54 | 178.57x | ¥332.71 | Standard Claude API global routing limited availability |
+| OpenAI | GPT-5.5（长上下文） | 357.14x | ¥6.65 | 100.00x | ¥66.54 | 160.71x | ¥299.44 | Standard API >272K input tokens |
+| OpenAI | GPT-6 Astra（短上下文） | 357.14x | ¥6.65 | 100.00x | ¥66.54 | 178.57x | ¥332.71 | Standard API <=272K input tokens |
+| OpenAI | GPT-5.6 Sol（长上下文） | 357.14x | ¥6.65 | 100.00x | ¥66.54 | 160.71x | ¥299.44 | Standard API >272K input tokens |
+| OpenAI | GPT-6.2 Astra（长上下文） | 285.71x | ¥5.32 | 160.00x | ¥106.47 | 214.29x | ¥399.25 | Standard API >272K input tokens |
+| xAI | Grok 4.5（长上下文） | 214.29x | ¥3.99 | 40.00x | ¥26.62 | 42.86x | ¥79.85 | Standard global API >=200K input tokens |
+| xAI | Grok 4.7（短上下文） | 178.57x | ¥3.33 | 20.00x | ¥13.31 | 21.43x | ¥39.93 | Standard global API <200K input tokens |
+| xAI | Grok 4.6（短上下文） | 178.57x | ¥3.33 | 20.00x | ¥13.31 | 21.43x | ¥39.93 | Standard global API <200K input tokens |
+| Anthropic | Claude Opus 4.7 | 178.57x | ¥3.33 | 50.00x | ¥33.27 | 89.29x | ¥166.36 | Standard Claude API global routing |
+| Anthropic | Claude Opus 4.8 | 178.57x | ¥3.33 | 50.00x | ¥33.27 | 89.29x | ¥166.36 | Standard Claude API global routing |
+| Anthropic | Claude Opus 5 | 178.57x | ¥3.33 | 50.00x | ¥33.27 | 89.29x | ¥166.36 | Standard Claude API global routing |
+| OpenAI | GPT-5.4（长上下文） | 178.57x | ¥3.33 | 50.00x | ¥33.27 | 80.36x | ¥149.72 | Standard API >272K input tokens |
+| OpenAI | GPT-5.5（短上下文） | 178.57x | ¥3.33 | 50.00x | ¥33.27 | 107.14x | ¥199.63 | Standard API <=272K input tokens |
+| OpenAI | GPT-5.6 Sol（短上下文） | 178.57x | ¥3.33 | 50.00x | ¥33.27 | 107.14x | ¥199.63 | Standard API <=272K input tokens |
+| OpenAI | GPT-6 Sol（长上下文） | 142.86x | ¥2.66 | 40.00x | ¥26.62 | 53.57x | ¥99.81 | Standard API >272K input tokens |
+| OpenAI | GPT-5.6 Terra（长上下文） | 142.86x | ¥2.66 | 40.00x | ¥26.62 | 64.29x | ¥119.78 | Standard API >272K input tokens |
+| OpenAI | GPT-6.2 Astra（短上下文） | 142.86x | ¥2.66 | 80.00x | ¥53.23 | 142.86x | ¥266.17 | Standard API <=272K input tokens |
+| xAI | Grok 4.5（短上下文） | 107.14x | ¥2.00 | 20.00x | ¥13.31 | 21.43x | ¥39.93 | Standard global API <200K input tokens |
+| Z.AI | GLM-5.4 | 92.86x | ¥1.73 | 14.00x | ¥9.32 | 15.71x | ¥29.28 | Standard API |
+| OpenAI | GPT-5.4（短上下文） | 89.29x | ¥1.66 | 25.00x | ¥16.64 | 53.57x | ¥99.81 | Standard API <=272K input tokens |
+| Anthropic | Claude Fable 5.1 | 89.29x | ¥1.66 | 100.00x | ¥66.54 | 178.57x | ¥332.71 | Standard Claude API global routing |
+| Anthropic | Claude Mythos 5.1 | 89.29x | ¥1.66 | 100.00x | ¥66.54 | 178.57x | ¥332.71 | Standard Claude API global routing |
+| Anthropic | Claude Opus 5.5 | 71.43x | ¥1.33 | 40.00x | ¥26.62 | 71.43x | ¥133.08 | Standard Claude API global routing |
+| OpenAI | GPT-6 Sol（短上下文） | 71.43x | ¥1.33 | 20.00x | ¥13.31 | 35.71x | ¥66.54 | Standard API <=272K input tokens |
+| Anthropic | Claude Sonnet 5 | 71.43x | ¥1.33 | 20.00x | ¥13.31 | 35.71x | ¥66.54 | Standard Claude API global routing |
+| OpenAI | GPT-5.6 Terra（短上下文） | 71.43x | ¥1.33 | 20.00x | ¥13.31 | 42.86x | ¥79.85 | Standard API <=272K input tokens |
+| OpenAI | GPT-6.1 Sol（长上下文） | 71.43x | ¥1.33 | 40.00x | ¥26.62 | 53.57x | ¥99.81 | Standard API >272K input tokens |
+| Moonshot AI / Kimi | Kimi K3.1 Pro | 71.43x | ¥1.33 | 20.00x | ¥13.31 | 35.71x | ¥66.54 | Standard API |
+| Moonshot AI / Kimi | Kimi K3.1 Pro Highspeed | 71.43x | ¥1.33 | 40.00x | ¥26.62 | 71.43x | ¥133.08 | Standard API |
+| Anthropic | Claude Fable 5.2 | 71.43x | ¥1.33 | 80.00x | ¥53.23 | 142.86x | ¥266.17 | Standard Claude API global routing |
+| Anthropic | Claude Mythos 5.2 | 71.43x | ¥1.33 | 80.00x | ¥53.23 | 142.86x | ¥266.17 | Standard Claude API global routing limited availability |
+| OpenAI | GPT-6.2 Sol（长上下文） | 71.43x | ¥1.33 | 40.00x | ¥26.62 | 53.57x | ¥99.81 | Standard API >272K input tokens |
+| Google | Gemini 4 Argon | 71.43x | ¥1.33 | 40.00x | ¥26.62 | 71.43x | ¥133.08 | Standard paid tier |
+| Google | Gemini 4 Carbon | 71.43x | ¥1.33 | 40.00x | ¥26.62 | 71.43x | ¥133.08 | Standard paid tier |
+| Google | Gemini 4 Neon | 53.57x | ¥1.00 | 30.00x | ¥19.96 | 53.57x | ¥99.81 | Standard paid tier |
+| Anthropic | Claude Sonnet 5.5 | 35.71x | ¥0.67 | 20.00x | ¥13.31 | 35.71x | ¥66.54 | Standard Claude API global routing |
+| OpenAI | GPT-6.1 Sol（短上下文） | 35.71x | ¥0.67 | 20.00x | ¥13.31 | 35.71x | ¥66.54 | Standard API <=272K input tokens |
+| OpenAI | GPT-6.1 Terra（长上下文） | 35.71x | ¥0.67 | 20.00x | ¥13.31 | 26.79x | ¥49.91 | Standard API >272K input tokens |
+| OpenAI | GPT-6.2 Sol（短上下文） | 35.71x | ¥0.67 | 20.00x | ¥13.31 | 35.71x | ¥66.54 | Standard API <=272K input tokens |
+| OpenAI | GPT-5.4 Mini | 26.79x | ¥0.50 | 7.50x | ¥4.99 | 16.07x | ¥29.94 | Standard API short context |
+| Google | Gemini 4 Hydrogen | 26.79x | ¥0.50 | 15.00x | ¥9.98 | 26.79x | ¥49.91 | Standard paid tier |
+| Anthropic | Claude Haiku 5.5（长上下文） | 17.86x | ¥0.33 | 5.00x | ¥3.33 | 8.93x | ¥16.64 | Standard Claude API global routing >100K input tokens |
+| OpenAI | GPT-6.1 Terra（短上下文） | 17.86x | ¥0.33 | 10.00x | ¥6.65 | 17.86x | ¥33.27 | Standard API <=272K input tokens |
+| OpenAI | GPT-5.6 Luna（长上下文） | 14.29x | ¥0.27 | 4.00x | ¥2.66 | 6.43x | ¥11.98 | Standard API >272K input tokens |
+| Xiaomi MiMo | Xiaomi MiMo-V2.6-Pro-UltraSpeed | 12.86x | ¥0.24 | 43.50x | ¥28.95 | 31.07x | ¥57.89 | Overseas real-time API |
+| OpenAI | GPT-6 Luna（长上下文） | 7.14x | ¥0.13 | 2.00x | ¥1.33 | 2.68x | ¥4.99 | Standard API >272K input tokens |
+| OpenAI | GPT-5.6 Luna（短上下文） | 7.14x | ¥0.13 | 2.00x | ¥1.33 | 4.29x | ¥7.99 | Standard API <=272K input tokens |
+| OpenAI | GPT-6 Luna（短上下文） | 3.57x | ¥0.07 | 1.00x | ¥0.67 | 1.79x | ¥3.33 | Standard API <=272K input tokens |
+| Anthropic | Claude Haiku 5.5（短上下文） | 3.57x | ¥0.07 | 1.00x | ¥0.67 | 1.79x | ¥3.33 | Standard Claude API global routing <=100K input tokens |
+| DeepSeek | DeepSeek V4.1 Flash (peak) | 2.14x | ¥0.04 | 3.00x | ¥2.00 | 4.29x | ¥7.99 | Standard API peak |
+| Xiaomi MiMo | Xiaomi MiMo-V2.6-Pro | 1.29x | ¥0.02 | 4.35x | ¥2.89 | 3.11x | ¥5.79 | Overseas real-time API |
+| DeepSeek | DeepSeek V4.1 Flash (off-peak) | 1.07x | ¥0.02 | 1.50x | ¥1.00 | 2.14x | ¥3.99 | Standard API off-peak |
+| Xiaomi MiMo | Xiaomi MiMo-V2.6-Flash | 1.00x | ¥0.02 | 1.40x | ¥0.93 | 1.00x | ¥1.86 | Overseas real-time API |
 
 ## 重要说明
+
+- 2026-12-03 复核了全部八家厂商，本次有多项价格与系列变更：（1）Z.AI 正式开放 GLM-5.4（`glm-5.4`，1M 上下文、128K 最大输出）的 Model API 及定价，每百万 tokens 缓存命中／输入／输出为 USD 0.26/1.4/4.4（缓存存储限时免费）；已新增 GLM-5.4，并按最新系列规则同步移除原 GLM-5.3 系列（`GLM-5.3`、`GLM-5.3-Flash`、`GLM-5.3-FlashX`、`GLM-5.3-FlashX-Legal`）。（2）OpenAI 的 GPT-5.6 Sol 促销价于 2026-11-30 后结束，Standard 缓存命中／输入／输出单价调整为短上下文 USD 0.50/5/30、长上下文 USD 1/10/45 / 1M tokens；OpenAI 另将已退役图像模型 GPT Image 1.5/1-mini/chatgpt-image-latest 标记下线并将 GPT-Live-1/GPT-Realtime-2 标记弃用（均在范围之外），Healthcare 与 Legal 配置在官方目录中仍无独立条目继续排除。（3）Google 的 Gemini 4 Argon 与 Gemini 4 Carbon 自 2026-12-01 起结束首发优惠，Standard 付费缓存命中／输入／输出单价调整为 USD 0.20/4/20 / 1M tokens；新列出的 Gemini 4 Live（`gemini-4-live`）与 Gemini 4 Live Translate（`gemini-4-live-translate`）为实时语音／Live 模型且无缓存命中 token 定价，与 Gemini Decision 1 一同排除。已核对 Claude 全球价格与目录（仅移除已弃用的 Opus 4.8 Fast mode、标记 Sonnet 4.5 弃用及 Bedrock Managed Agents／账单 FAQ 措辞调整）、DeepSeek 峰谷价格、Kimi 内嵌 DocTable 各列与数据行、小米 MiMo 海外实时价格，以及 xAI 全球上下文分层与目录（仅侧边栏文档链接更新）。价格表更新为覆盖 40 款模型、57 条计费记录，各列倍率基准不变。美元兑人民币参考汇率更新为 6.6542（美联储 H.10 于 2026-11-30 发布，观测日期为 2026-11-27），并重算人民币约价。全部 14 个官方来源均首次抓取成功。因存在新增模型及 token 单价变动，本次不自动 settle。
 
 - 2026-12-01（北京时间 03:00，UTC 及太平洋时间仍为 2026-11-30）复核了全部八家厂商。价格表仍覆盖 43 款模型、60 条计费记录，未发现符合收录条件的新模型，缓存命中、输入和输出 token 单价均无变化。已核对 OpenAI Standard 长短上下文表与模型目录（Healthcare 与 Legal 模型配置在官方模型目录中仍无独立条目，继续排除）、Claude 全球价格与目录（仅排除项 Fast mode 的措辞与排版微调）、DeepSeek 峰谷价格、Z.AI 最新系列价格（GLM-5.4 仍仅面向 GLM Coding Plan 开放且未公布 API token 定价）、Gemini 4 Standard 价格与目录（Gemini Decision 1 不适用输出及缓存命中 token 定价，继续排除）、Kimi 内嵌 DocTable 各列与数据行、小米 MiMo 海外实时价格，以及 xAI 全球上下文分层与目录（仅侧边栏导航、标题大小写及 Grok API/Console 品牌措辞更新）。最新系列范围、排除项及促销期限（含 GPT-5.6 Sol、Gemini 4 Argon 与 Carbon 截至 2026-11-30 的优惠，核验时按 UTC/太平洋时间仍在有效期内）均无变化。美元兑人民币参考汇率仍为 6.6770（美联储 H.10 于 2026-11-23 发布，观测日期为 2026-11-20）。全部 14 个官方来源均首次抓取成功。
 
@@ -205,15 +204,15 @@
 
 - 于 2026-09-23 复核官方来源：新增 GPT-6 Sol、GPT-6 Luna、Claude Opus 5.5 和 Xiaomi MiMo-V2.6-Flash/Pro/Pro-UltraSpeed，当时共 44 个模型、55 条价格记录，随后另行加入 xAI。原有 47 行美元单价未变。输入倍率按 GPT-6 Luna 短上下文输入价 USD 0.10 重新计算，人民币约价按 `1 USD = 6.6975 CNY` 更新。Kimi 模型专属链接均跳转至不含价格表的总览页，GLM-5-Turbo 未出现在当前 Z.AI 价格表中；这五行保留旧值并标为 `unverified`（待核验）。
 - 已排除的发现项：OpenAI chat-latest 与 Daybreak 别名、低于 OpenAI 版本下限的 gpt-5.3-codex、缺少缓存价格的 OpenAI gpt-5.4-pro 和 gpt-5.5-pro、专用网络安全模型 gpt-5.6-cyber 和专用生命科学模型 gpt-rosalind-research/discovery、OpenAI 图像/音频/视频/转录/deep research/工具行、已废弃或退役 Claude 行、没有单独价格表行的邀请制 Claude Mythos Preview、已退役的 DeepSeek V4 Flash Vision Exp 别名、Z.AI 免费或缺少缓存命中价格的文本行、Z.AI 视觉/图像/音频/视频/工具/agent 行、缺少可比缓存命中文本价格的 Gemini Omni Flash 与 Gemini Omni Flash Preview、低于 Gemini 版本下限的 Gemini 3 Flash Preview、专用具身推理模型 Gemini Robotics ER 2 Preview 与 Streaming Preview、Gemini Embedding 2、Gemini live/audio/TTS/图像生成模型、缺少缓存命中价格的 Kimi Moonshot V1 行、Kimi 促销和代金券、已退役的小米 MiMo V2 旧模型名，以及仅图像/音频/视频/工具计费项。
-- 汇率采用近似值 `1 USD = 6.6770 CNY`。该汇率取自 Federal Reserve H.10 current release 中 `2026-11-20` 的 CHINA, P.R. YUAN 数据，发布时间为 `2026-11-23`；实际账单以服务商结算币种和付款时汇率为准。
+- 汇率采用近似值 `1 USD = 6.6542 CNY`。该汇率取自 Federal Reserve H.10 current release 中 `2026-11-27` 的 CHINA, P.R. YUAN 数据，发布时间为 `2026-11-30`；实际账单以服务商结算币种和付款时汇率为准。
 - DeepSeek V4.1 Flash 使用官方 ID `deepseek-flash`。低谷缓存命中/输入/输出为 USD `0.003/0.15/0.60`，高峰为 `0.006/0.30/1.20` / 1M tokens。当前由快照 `DeepSeek-V4.1-Flash-1017` 提供服务。旧 `deepseek-v4-flash` 和 `deepseek-v4-flash-vision-exp` 已退役，其别名请求由 V4.1 Flash 服务并按新价计费。V4 Pro 按最新系列规则排除。官方当前高峰时段为周一至周五 UTC `01:00-04:00`、`06:00-10:00`，中国公共假日除外；其余时间、周末及中国公共假日全天均按低谷价计费。
 - Xiaomi MiMo-V2.6-Flash、MiMo-V2.6-Pro 和 MiMo-V2.6-Pro-UltraSpeed 使用官方海外实时 API 价格。MiMo-V2.5 和 MiMo-V2.5-Pro 已于北京时间 `2026-10-21 10:00` 正式下线并从本表移除。国内价格已写入 CSV 备注；缓存写入当前限时免费，Batch 和联网搜索费用未纳入。小米价格页更新时间为 `2026-11-18`。
 - Kimi K3.1 Pro 和 Pro Highspeed 价格已于 2026-10-24 通过官方价格总览核实，均支持自动缓存和 `1,048,576` tokens 上下文。5 分钟/1 小时 TTL 缓存写入费用分别为 Pro USD `2/4`、Highspeed USD `4/8` / 1M tokens，不计入主表，促销和代金券亦排除。API 访问需要成功充值（最低 USD 1）。K3 和 K2.x 按最新系列规则排除。
-- Gemini 4 Argon 使用官方 `gemini-4-argon` 付费 Standard 价格：缓存命中/输入/输出在 `2026-11-30` 前为 USD `0.10/2/10`，自 `2026-12-01` 起为 USD `0.20/4/20`。该模型仅支持隐式缓存，因此不涉及显式缓存存储费用。
-- OpenAI GPT-5.4、GPT-5.5、GPT-5.6 和 GPT-6 使用直接 API Standard 价格。主模型按 `272K` 输入 tokens 阈值拆成短上下文和长上下文行；GPT-5.4 Mini 只列官方短上下文 Standard 价格。GPT-6 Sol 和 Luna 超出该阈值时，整个请求按 2 倍输入/缓存价和 1.5 倍输出价计费。GPT-5.6 Sol 当前 Standard 促销价至少持续至 `2026-11-30`。缓存写入、Batch、Flex、Fast mode 未纳入主表；可用区域处理另加 `10%`，GPT-6 Sol/Luna 的欧盟数据驻留支持 Standard、Fast、Flex 和 Batch；GPT-6.1 Sol 的美国及欧盟数据驻留支持 Fast 和 Ultrafast。
+- Gemini 4 Argon（`gemini-4-argon`）与 Gemini 4 Carbon（`gemini-4-carbon`）自 `2026-12-01` 起执行官方付费 Standard 价格：缓存命中/输入/输出为每 1M tokens USD `0.20/4/20`（此前截至 `2026-11-30` 的首发优惠价为 USD `0.10/2/10`）。两者均仅支持隐式缓存，因此不涉及显式缓存存储费用。
+- OpenAI GPT-5.4、GPT-5.5、GPT-5.6 和 GPT-6 使用直接 API Standard 价格。主模型按 `272K` 输入 tokens 阈值拆成短上下文和长上下文行；GPT-5.4 Mini 只列官方短上下文 Standard 价格。GPT-6 Sol 和 Luna 超出该阈值时，整个请求按 2 倍输入/缓存价和 1.5 倍输出价计费。GPT-5.6 Sol 的 Standard 促销价已于 `2026-11-30` 后结束，当前标准价为短上下文 USD `0.50/5/30`、长上下文 USD `1/10/45` / 1M tokens。缓存写入、Batch、Flex、Fast mode 未纳入主表；可用区域处理另加 `10%`，GPT-6 Sol/Luna 的欧盟数据驻留支持 Standard、Fast、Flex 和 Batch；GPT-6.1 Sol 的美国及欧盟数据驻留支持 Fast 和 Ultrafast。
 - Claude Opus 5.5 于 `2026-09-22` 发布，官方 API ID 为 `claude-opus-5-5`。标准缓存命中/输入/输出价为每 1M tokens USD `0.20/4/20`，上下文窗口为 `1M` tokens，最大输出为 `128K` tokens。缓存读取为基础输入价的 0.05 倍；缓存写入、Batch、fast mode 和 US-only inference 加价未纳入。
 - Anthropic Claude 使用标准 Claude API 全球路由价格。Claude Opus 5 已公开可用，官方 API ID 为 `claude-opus-5`，上下文窗口为 `1M` tokens，最大输出为 `128K` tokens。Claude Sonnet 5 的首发价（每 1M tokens 输入 USD 2、缓存命中 USD 0.20、输出 USD 10）现已成为标准价；Anthropic 已取消原定于 `2026-09-01` 的涨价。Claude Fable 5 和 Fable 5.1 已公开可用；Claude Mythos 5 和 Mythos 5.1 是 Project Glasswing limited availability。缓存写入、US-only inference、云市场价格和 fast mode premium 未折入主表。Opus 4.7 及更新 Opus、Claude Fable 5、Claude Mythos 5 和 Claude Sonnet 5 使用新版 tokenizer。
-- GLM-5.3-Flash 的 50% 促销已于 `2026-09-09 24:00 UTC+8` 结束；当前缓存命中/输入/输出常规价为 USD `0.03/0.15/0.50` / 1M tokens。
+- Z.AI 最新系列已切换为 GLM-5.4（`glm-5.4`，每 1M tokens 缓存命中/输入/输出为 USD `0.26/1.4/4.4`，1M 上下文，128K 最大输出）；原 GLM-5.3 系列（`GLM-5.3`、`GLM-5.3-Flash`、`GLM-5.3-FlashX`、`GLM-5.3-FlashX-Legal`）已按最新系列规则同步移除。
 - Z.AI 将已纳入的 GLM 文本模型 cached input storage 标为限时免费；本比较只纳入 cached input read 价格。
 - 除非特别说明，本比较不包含 Batch、Flex、Fast mode、数据驻留、联网/工具调用费用、session runtime、缓存存储、缓存写入、免费档、促销、代金券和企业折扣等变体。
 

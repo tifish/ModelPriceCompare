@@ -11,14 +11,12 @@ Claude Opus 5
 Claude Sonnet 5
 Claude Fable 5
 Claude Mythos 5
-GLM-5.3
-GLM-5.3-Flash
+GLM-5.4
 Kimi K3.1 Pro
 Kimi K3.1 Pro Highspeed
 GPT-6 Astra
 Claude Fable 5.1
 Claude Mythos 5.1
-GLM-5.3-FlashX
 Claude Opus 5.5
 Xiaomi MiMo-V2.6-Flash
 Xiaomi MiMo-V2.6-Pro
@@ -32,7 +30,6 @@ Claude Sonnet 5.5
 GPT-6.1 Sol
 Claude Haiku 5.5
 Gemini 4 Argon
-GLM-5.3-FlashX-Legal
 GPT-6.1 Terra
 Claude Fable 5.2
 Claude Mythos 5.2

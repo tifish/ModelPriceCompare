@@ -2,7 +2,7 @@
 
 [English](README.md) | [中文](README.zh-CN.md) | Interactive web page (sortable, provider filters): [tifish.github.io/ModelPriceCompare](https://tifish.github.io/ModelPriceCompare/)
 
-Generated: 2026-12-01
+Generated: 2026-12-03
 
 All prices are normalized to USD per 1M tokens. Multipliers use the cheapest model in each price category as `1.00x`: Xiaomi MiMo-V2.6-Flash sets the cache-hit and output baselines (USD 0.0028 and 0.28), while GPT-6 Luna (short context) and Claude Haiku 5.5 (short context) share the input baseline (USD 0.10).
 
@@ -15,7 +15,7 @@ All prices are normalized to USD per 1M tokens. Multipliers use the cheapest mod
 | Anthropic | Claude Mythos 5 | 357.14x | $1 | 100.00x | $10 | 178.57x | $50 | Standard Claude API global routing limited availability |
 | OpenAI | GPT-5.5 (long context) | 357.14x | $1 | 100.00x | $10 | 160.71x | $45 | Standard API >272K input tokens |
 | OpenAI | GPT-6 Astra (short context) | 357.14x | $1 | 100.00x | $10 | 178.57x | $50 | Standard API <=272K input tokens |
-| OpenAI | GPT-5.6 Sol (long context) | 285.71x | $0.8 | 80.00x | $8 | 107.14x | $30 | Standard API promotional price >272K input tokens |
+| OpenAI | GPT-5.6 Sol (long context) | 357.14x | $1 | 100.00x | $10 | 160.71x | $45 | Standard API >272K input tokens |
 | OpenAI | GPT-6.2 Astra (long context) | 285.71x | $0.8 | 160.00x | $16 | 214.29x | $60 | Standard API >272K input tokens |
 | xAI | Grok 4.5 (long context) | 214.29x | $0.6 | 40.00x | $4 | 42.86x | $12 | Standard global API >=200K input tokens |
 | xAI | Grok 4.7 (short context) | 178.57x | $0.5 | 20.00x | $2 | 21.43x | $6 | Standard global API <200K input tokens |
@@ -25,12 +25,12 @@ All prices are normalized to USD per 1M tokens. Multipliers use the cheapest mod
 | Anthropic | Claude Opus 5 | 178.57x | $0.5 | 50.00x | $5 | 89.29x | $25 | Standard Claude API global routing |
 | OpenAI | GPT-5.4 (long context) | 178.57x | $0.5 | 50.00x | $5 | 80.36x | $22.5 | Standard API >272K input tokens |
 | OpenAI | GPT-5.5 (short context) | 178.57x | $0.5 | 50.00x | $5 | 107.14x | $30 | Standard API <=272K input tokens |
+| OpenAI | GPT-5.6 Sol (short context) | 178.57x | $0.5 | 50.00x | $5 | 107.14x | $30 | Standard API <=272K input tokens |
 | OpenAI | GPT-6 Sol (long context) | 142.86x | $0.4 | 40.00x | $4 | 53.57x | $15 | Standard API >272K input tokens |
-| OpenAI | GPT-5.6 Sol (short context) | 142.86x | $0.4 | 40.00x | $4 | 71.43x | $20 | Standard API promotional price <=272K input tokens |
 | OpenAI | GPT-5.6 Terra (long context) | 142.86x | $0.4 | 40.00x | $4 | 64.29x | $18 | Standard API >272K input tokens |
 | OpenAI | GPT-6.2 Astra (short context) | 142.86x | $0.4 | 80.00x | $8 | 142.86x | $40 | Standard API <=272K input tokens |
 | xAI | Grok 4.5 (short context) | 107.14x | $0.3 | 20.00x | $2 | 21.43x | $6 | Standard global API <200K input tokens |
-| Z.AI | GLM-5.3 | 92.86x | $0.26 | 14.00x | $1.4 | 15.71x | $4.4 | Standard API |
+| Z.AI | GLM-5.4 | 92.86x | $0.26 | 14.00x | $1.4 | 15.71x | $4.4 | Standard API |
 | OpenAI | GPT-5.4 (short context) | 89.29x | $0.25 | 25.00x | $2.5 | 53.57x | $15 | Standard API <=272K input tokens |
 | Anthropic | Claude Fable 5.1 | 89.29x | $0.25 | 100.00x | $10 | 178.57x | $50 | Standard Claude API global routing |
 | Anthropic | Claude Mythos 5.1 | 89.29x | $0.25 | 100.00x | $10 | 178.57x | $50 | Standard Claude API global routing |
@@ -44,22 +44,19 @@ All prices are normalized to USD per 1M tokens. Multipliers use the cheapest mod
 | Anthropic | Claude Fable 5.2 | 71.43x | $0.2 | 80.00x | $8 | 142.86x | $40 | Standard Claude API global routing |
 | Anthropic | Claude Mythos 5.2 | 71.43x | $0.2 | 80.00x | $8 | 142.86x | $40 | Standard Claude API global routing limited availability |
 | OpenAI | GPT-6.2 Sol (long context) | 71.43x | $0.2 | 40.00x | $4 | 53.57x | $15 | Standard API >272K input tokens |
+| Google | Gemini 4 Argon | 71.43x | $0.2 | 40.00x | $4 | 71.43x | $20 | Standard paid tier |
+| Google | Gemini 4 Carbon | 71.43x | $0.2 | 40.00x | $4 | 71.43x | $20 | Standard paid tier |
 | Google | Gemini 4 Neon | 53.57x | $0.15 | 30.00x | $3 | 53.57x | $15 | Standard paid tier |
 | Anthropic | Claude Sonnet 5.5 | 35.71x | $0.1 | 20.00x | $2 | 35.71x | $10 | Standard Claude API global routing |
 | OpenAI | GPT-6.1 Sol (short context) | 35.71x | $0.1 | 20.00x | $2 | 35.71x | $10 | Standard API <=272K input tokens |
-| Google | Gemini 4 Argon | 35.71x | $0.1 | 20.00x | $2 | 35.71x | $10 | Standard paid tier introductory price through 2026-11-30 |
 | OpenAI | GPT-6.1 Terra (long context) | 35.71x | $0.1 | 20.00x | $2 | 26.79x | $7.5 | Standard API >272K input tokens |
-| Google | Gemini 4 Carbon | 35.71x | $0.1 | 20.00x | $2 | 35.71x | $10 | Standard paid tier introductory price through 2026-11-30 |
 | OpenAI | GPT-6.2 Sol (short context) | 35.71x | $0.1 | 20.00x | $2 | 35.71x | $10 | Standard API <=272K input tokens |
 | OpenAI | GPT-5.4 Mini | 26.79x | $0.075 | 7.50x | $0.75 | 16.07x | $4.5 | Standard API short context |
-| Z.AI | GLM-5.3-FlashX | 26.79x | $0.075 | 3.70x | $0.37 | 4.46x | $1.25 | Standard API |
-| Z.AI | GLM-5.3-FlashX-Legal | 26.79x | $0.075 | 3.70x | $0.37 | 4.46x | $1.25 | Standard API |
 | Google | Gemini 4 Hydrogen | 26.79x | $0.075 | 15.00x | $1.5 | 26.79x | $7.5 | Standard paid tier |
 | Anthropic | Claude Haiku 5.5 (long context) | 17.86x | $0.05 | 5.00x | $0.5 | 8.93x | $2.5 | Standard Claude API global routing >100K input tokens |
 | OpenAI | GPT-6.1 Terra (short context) | 17.86x | $0.05 | 10.00x | $1 | 17.86x | $5 | Standard API <=272K input tokens |
 | OpenAI | GPT-5.6 Luna (long context) | 14.29x | $0.04 | 4.00x | $0.4 | 6.43x | $1.8 | Standard API >272K input tokens |
 | Xiaomi MiMo | Xiaomi MiMo-V2.6-Pro-UltraSpeed | 12.86x | $0.036 | 43.50x | $4.35 | 31.07x | $8.7 | Overseas real-time API |
-| Z.AI | GLM-5.3-Flash | 10.71x | $0.03 | 1.50x | $0.15 | 1.79x | $0.5 | Standard API list price |
 | OpenAI | GPT-6 Luna (long context) | 7.14x | $0.02 | 2.00x | $0.2 | 2.68x | $0.75 | Standard API >272K input tokens |
 | OpenAI | GPT-5.6 Luna (short context) | 7.14x | $0.02 | 2.00x | $0.2 | 4.29x | $1.2 | Standard API <=272K input tokens |
 | OpenAI | GPT-6 Luna (short context) | 3.57x | $0.01 | 1.00x | $0.1 | 1.79x | $0.5 | Standard API <=272K input tokens |
@@ -70,6 +67,8 @@ All prices are normalized to USD per 1M tokens. Multipliers use the cheapest mod
 | Xiaomi MiMo | Xiaomi MiMo-V2.6-Flash | 1.00x | $0.0028 | 1.40x | $0.14 | 1.00x | $0.28 | Overseas real-time API |
 
 ## Important Notes
+
+- Rechecked all eight providers on 2026-12-03. Multiple pricing and series updates took effect: (1) Z.AI launched Model API access and official pricing for GLM-5.4 (`glm-5.4`, 1M context, 128K max output) at USD 0.26/1.4/4.4 per 1M cache-hit/input/output tokens (cached input storage limited-time free); added GLM-5.4 and removed the superseded GLM-5.3 series (`GLM-5.3`, `GLM-5.3-Flash`, `GLM-5.3-FlashX`, `GLM-5.3-FlashX-Legal`) under the latest-series policy. (2) OpenAI ended GPT-5.6 Sol promotional pricing after 2026-11-30, updating Standard cache-hit/input/output rates to USD 0.50/5/30 (short context) and USD 1/10/45 (long context) per 1M tokens; OpenAI also shut down retired GPT Image 1.5/1-mini/chatgpt-image-latest and deprecated GPT-Live-1/GPT-Realtime-2 (outside scope), while Healthcare and Legal configurations remain excluded without standalone catalog entries. (3) Google moved Gemini 4 Argon and Gemini 4 Carbon off introductory pricing on 2026-12-01 to Standard paid tier rates of USD 0.20/4/20 per 1M cache-hit/input/output tokens; newly listed Gemini 4 Live (`gemini-4-live`) and Gemini 4 Live Translate (`gemini-4-live-translate`) are real-time audio/Live models without context-caching token pricing and are excluded alongside Gemini Decision 1. Verified Claude global pricing and catalog (Opus 4.8 Fast mode removed, Sonnet 4.5 marked deprecated, Bedrock Managed Agents and billing FAQ wording updates only), DeepSeek peak/off-peak rates, Kimi embedded DocTable columns and rows, Xiaomi MiMo overseas real-time rates, and xAI global context tiers and catalog (sidebar doc links only). Coverage is now 40 models and 57 price rows, with multiplier baselines unchanged. Updated USD/CNY to 6.6542 (Federal Reserve H.10 released 2026-11-30, observation 2026-11-27) and recalculated CNY amounts. All 14 official sources were fetched successfully on the first attempt. Not eligible for automatic settle due to new model and token-price changes.
 
 - Rechecked all eight providers on 2026-12-01 (03:00 UTC+8, still 2026-11-30 in UTC and Pacific Time). Coverage remains 43 models and 60 price rows, with no qualifying new models or changes to cache-hit, input, or output token prices. Verified OpenAI Standard short/long-context tables and catalog (Healthcare and Legal model configurations remain without standalone catalog entries and are excluded), Claude global pricing and catalog (non-pricing Fast mode wording/layout edits only), DeepSeek peak/off-peak rates, Z.AI latest-series pricing (GLM-5.4 remains Coding Plan only without published API token prices), Gemini 4 Standard pricing and catalog (Gemini Decision 1 remains excluded without output or cached-input token pricing), Kimi embedded DocTable columns and rows, Xiaomi MiMo overseas real-time rates, and xAI global context tiers and catalog (sidebar navigation, heading capitalization, and Grok API/Console branding edits only). Latest-series scope, exclusions, and promotional periods (including GPT-5.6 Sol and Gemini 4 Argon/Carbon through 2026-11-30, still active in UTC/PT at verification time) are unchanged. USD/CNY remains 6.6770 (Federal Reserve H.10 released 2026-11-23, observation 2026-11-20). All 14 official sources were fetched successfully on the first attempt.
 
@@ -205,15 +204,15 @@ All prices are normalized to USD per 1M tokens. Multipliers use the cheapest mod
 
 - Rechecked official sources on 2026-09-23: added GPT-6 Sol, GPT-6 Luna, Claude Opus 5.5, and Xiaomi MiMo-V2.6-Flash/Pro/Pro-UltraSpeed, bringing coverage at that stage to 44 models and 55 price rows before the xAI addition. The previous 47 USD price rows are unchanged. Recalculated input multipliers against GPT-6 Luna's USD 0.10 short-context input price and CNY amounts at `1 USD = 6.6975 CNY`. Kimi per-model links redirect to an overview without price tables, and GLM-5-Turbo is absent from Z.AI pricing; these five rows retain previous values marked `unverified`.
 - Excluded discovered entries: OpenAI chat-latest and Daybreak aliases, gpt-5.3-codex below the OpenAI version floor, OpenAI gpt-5.4-pro and gpt-5.5-pro without cache prices, the specialized OpenAI gpt-5.6-cyber and specialized gpt-rosalind-research/discovery models, OpenAI image/audio/video/transcription/deep-research/tool rows, deprecated or retired Claude rows, Claude Mythos Preview invitation-only row without a separate pricing-table entry, retired DeepSeek V4 Flash Vision Exp alias, Z.AI free/text rows without cached-input prices, Z.AI vision/image/audio/video/tool/agent rows, Gemini Omni Flash and Gemini Omni Flash Preview without a comparable cache-hit text price, Gemini 3 Flash Preview below the Gemini version floor, the specialized Gemini Robotics ER 2 Preview and Streaming Preview models, Gemini Embedding 2, Gemini live/audio/TTS/image-generation models, Kimi Moonshot V1 rows without cache-hit prices, Kimi promotions and vouchers, deprecated Xiaomi MiMo legacy names, and image/audio/video/tool-only pricing.
-- USD/CNY reference rate for the Chinese README is `1 USD = 6.6770 CNY`, from the Federal Reserve H.10 observation for `2026-11-20`, published `2026-11-23`.
+- USD/CNY reference rate for the Chinese README is `1 USD = 6.6542 CNY`, from the Federal Reserve H.10 observation for `2026-11-27`, published `2026-11-30`.
 - DeepSeek V4.1 Flash uses `deepseek-flash`: cache-hit/input/output USD `0.003/0.15/0.60` off-peak and `0.006/0.30/1.20` peak per 1M tokens. It currently serves snapshot `DeepSeek-V4.1-Flash-1017`. Retired `deepseek-v4-flash` and `deepseek-v4-flash-vision-exp` aliases now use this model and price. V4 Pro is excluded under the latest-series policy. Current peak hours are Monday-Friday `01:00-04:00` and `06:00-10:00 UTC`, excluding Chinese public holidays; all other hours, including weekends and Chinese public holidays in full, are off-peak.
 - Xiaomi MiMo-V2.6-Flash, MiMo-V2.6-Pro, and MiMo-V2.6-Pro-UltraSpeed use official overseas real-time API prices. MiMo-V2.5 and MiMo-V2.5-Pro were deprecated on `2026-10-21 10:00 Beijing time` and have been removed. Domestic pricing is noted in the CSV. Cache writing is limited-time free; Batch and web search charges are excluded. The Xiaomi pricing page was updated `2026-11-18`.
 - Kimi K3.1 Pro and Pro Highspeed use the official pricing overview verified on 2026-10-24. Both support automatic caching and a `1,048,576` token context window. Cache writes (5-minute/1-hour TTL) cost USD `2/4` for Pro and `4/8` for Highspeed per 1M tokens and are excluded, as are promotions and vouchers. API access requires a successful top-up (minimum USD 1). K3 and K2.x are excluded under the latest-series policy.
-- Gemini 4 Argon uses the official `gemini-4-argon` Standard paid price: USD `0.10/2/10` cache-hit/input/output through `2026-11-30`, then USD `0.20/4/20` from `2026-12-01`. It supports implicit caching only, so no explicit cache storage price applies.
-- OpenAI GPT-5.4, GPT-5.5, GPT-5.6, and GPT-6 use direct Standard pricing. Base rows are split into short-context and long-context rows at the `272K` input-token threshold; GPT-5.4 Mini lists only short-context Standard pricing. GPT-6 Sol and Luna charge 2x input/cache and 1.5x output above that threshold for the full request. GPT-5.6 Sol's current promotional Standard price is available at least through `2026-11-30`. Cache writes, Batch, Flex, and Fast mode variants are excluded. Regional processing adds a `10%` uplift where available; GPT-6 Sol/Luna EU data residency supports Standard, Fast, Flex, and Batch processing. GPT-6.1 Sol supports US and EU data residency including Fast and Ultrafast modes.
+- Gemini 4 Argon (`gemini-4-argon`) and Gemini 4 Carbon (`gemini-4-carbon`) use official Standard paid tier pricing of USD `0.20/4/20` cache-hit/input/output per 1M tokens effective from `2026-12-01` (introductory USD `0.10/2/10` ended `2026-11-30`). Both support implicit caching only, so no explicit cache storage price applies.
+- OpenAI GPT-5.4, GPT-5.5, GPT-5.6, and GPT-6 use direct Standard pricing. Base rows are split into short-context and long-context rows at the `272K` input-token threshold; GPT-5.4 Mini lists only short-context Standard pricing. GPT-6 Sol and Luna charge 2x input/cache and 1.5x output above that threshold for the full request. GPT-5.6 Sol's promotional Standard pricing ended after `2026-11-30`; current Standard rates are USD `0.50/5/30` (short context) and `1/10/45` (long context) per 1M tokens. Cache writes, Batch, Flex, and Fast mode variants are excluded. Regional processing adds a `10%` uplift where available; GPT-6 Sol/Luna EU data residency supports Standard, Fast, Flex, and Batch processing. GPT-6.1 Sol supports US and EU data residency including Fast and Ultrafast modes.
 - Claude Opus 5.5 was released on `2026-09-22` with API ID `claude-opus-5-5`. Standard cache-hit/input/output prices are USD `0.20/4/20` per 1M tokens, with a `1M` context window and `128K` max output. Cache reads are 0.05x base input; cache writes, Batch, fast mode, and US-only inference uplift are excluded.
 - Anthropic Claude prices above use the standard Claude API with global routing. Claude Opus 5 is generally available with the official API ID `claude-opus-5`, a `1M` token context window, and `128K` max output. Claude Sonnet 5's launch price of USD 2 input, USD 0.20 cache hit, and USD 10 output per 1M tokens is now its standard price; Anthropic canceled the previously scheduled 2026-09-01 increase. Claude Fable 5 and Fable 5.1 are generally available; Claude Mythos 5 and Mythos 5.1 are limited availability through Project Glasswing. Cache writes, US-only inference, cloud marketplace pricing, and fast mode premiums are not folded into the main table. Opus 4.7 and later Opus models, Claude Fable 5, Claude Mythos 5, and Claude Sonnet 5 use newer tokenizers.
-- GLM-5.3-Flash promotional pricing ended at `2026-09-09 24:00 UTC+8`; current list prices are USD `0.03/0.15/0.50` per 1M tokens.
+- Z.AI latest-series coverage moved to GLM-5.4 (`glm-5.4`, USD `0.26/1.4/4.4` per 1M cache-hit/input/output tokens, 1M context, 128K max output) once Model API pricing went live; the previous GLM-5.3 series (`GLM-5.3`, `GLM-5.3-Flash`, `GLM-5.3-FlashX`, `GLM-5.3-FlashX-Legal`) was removed under the latest-series policy.
 - Z.AI lists cached input storage as limited-time free for the included GLM text models; only cached input read price is included in the comparison.
 - Unless noted, Batch, Flex, Fast mode, data residency, web/tool charges, session runtime, cache storage, cache writes, free tiers, promotions, vouchers, and provider-specific enterprise discounts are excluded.
 
