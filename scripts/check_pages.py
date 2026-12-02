@@ -28,13 +28,18 @@ def find_pages_run(runs, sha):
 def check_pages(sha, repo=DEFAULT_REPO, attempts=12, interval=10, fetch_fn=fetch, sleep_fn=time.sleep):
     if not sha or not all(c in "0123456789abcdefABCDEF" for c in sha) or len(sha) < 7:
         raise ValueError(f"Invalid commit SHA: {sha!r}")
-    runs_url = f"https://api.github.com/repos/{repo}/actions/runs?head_sha={sha}&per_page=10"
+    # GitHub's ?head_sha= filter can return empty for dynamic Pages runs; fetch recent runs and match head_sha locally.
+    recent_runs_url = f"https://api.github.com/repos/{repo}/actions/runs?per_page=20"
+    sha_runs_url = f"https://api.github.com/repos/{repo}/actions/runs?head_sha={sha}&per_page=10"
     last_status = "not_found"
     run = None
     for attempt in range(attempts):
-        body, _ = fetch_fn(runs_url)
-        data = json.loads(body)
-        run = find_pages_run(data.get("workflow_runs", []), sha)
+        body, _ = fetch_fn(recent_runs_url)
+        runs = json.loads(body).get("workflow_runs", [])
+        run = find_pages_run(runs, sha)
+        if run is None and len(runs) >= 20:
+            fallback_body, _ = fetch_fn(sha_runs_url)
+            run = find_pages_run(json.loads(fallback_body).get("workflow_runs", []), sha)
         if run is not None:
             last_status = run.get("status") or "unknown"
             if last_status == "completed":

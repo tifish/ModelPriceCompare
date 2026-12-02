@@ -84,6 +84,42 @@ class CheckPagesTests(unittest.TestCase):
         self.assertEqual(fetch_fn.call_count, 3)
         self.assertEqual(sleep_fn.call_count, 2)
 
+    def test_queries_recent_runs_without_head_sha_filter_for_dynamic_pages_runs(self):
+        jobs_payload = {
+            "jobs": [
+                {"name": "build", "status": "completed", "conclusion": "success"},
+                {"name": "deploy", "status": "completed", "conclusion": "success"},
+            ]
+        }
+        responses = [
+            (json.dumps({"workflow_runs": [make_run(sha=OTHER_SHA), make_run(sha=SHA)]}), {}),
+            (json.dumps(jobs_payload), {}),
+        ]
+        fetch_fn = Mock(side_effect=responses)
+        result = check_pages(SHA, attempts=1, interval=0, fetch_fn=fetch_fn, sleep_fn=Mock())
+        self.assertEqual(result["sha"], SHA)
+        first_url = fetch_fn.call_args_list[0].args[0]
+        self.assertTrue(first_url.endswith("/actions/runs?per_page=20"))
+        self.assertNotIn("head_sha=", first_url)
+
+    def test_falls_back_to_head_sha_query_for_older_commit_outside_recent_page(self):
+        jobs_payload = {
+            "jobs": [
+                {"name": "build", "status": "completed", "conclusion": "success"},
+                {"name": "deploy", "status": "completed", "conclusion": "success"},
+            ]
+        }
+        recent_page = [make_run(sha=OTHER_SHA) for _ in range(20)]
+        responses = [
+            (json.dumps({"workflow_runs": recent_page}), {}),
+            (json.dumps({"workflow_runs": [make_run(sha=SHA)]}), {}),
+            (json.dumps(jobs_payload), {}),
+        ]
+        fetch_fn = Mock(side_effect=responses)
+        result = check_pages(SHA, attempts=1, interval=0, fetch_fn=fetch_fn, sleep_fn=Mock())
+        self.assertEqual(result["sha"], SHA)
+        self.assertIn(f"head_sha={SHA}", fetch_fn.call_args_list[1].args[0])
+
 
 if __name__ == "__main__":
     unittest.main()
