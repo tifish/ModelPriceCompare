@@ -2,7 +2,7 @@
 
 [English](README.md) | [中文](README.zh-CN.md) | 交互式网页（可排序、按提供方筛选）：[tifish.github.io/ModelPriceCompare](https://tifish.github.io/ModelPriceCompare/)
 
-生成日期：2026-12-03
+生成日期：2026-12-04
 
 所有价格统一为人民币约价 / 1M tokens。主表统一采用海外 API 美元价格，按 `1 USD = 6.6542 CNY` 近似换算。倍率按每个价格类别分别计算，以该类别中最便宜的模型作为 `1.00x`：Xiaomi MiMo-V2.6-Flash 为缓存命中和输出基准（美元 0.0028 和 0.28），GPT-6 Luna（短上下文）与 Claude Haiku 5.5（短上下文）并列输入基准（美元 0.10）。
 
@@ -44,7 +44,6 @@
 | Anthropic | Claude Fable 5.2 | 71.43x | ¥1.33 | 80.00x | ¥53.23 | 142.86x | ¥266.17 | Standard Claude API global routing |
 | Anthropic | Claude Mythos 5.2 | 71.43x | ¥1.33 | 80.00x | ¥53.23 | 142.86x | ¥266.17 | Standard Claude API global routing limited availability |
 | OpenAI | GPT-6.2 Sol（长上下文） | 71.43x | ¥1.33 | 40.00x | ¥26.62 | 53.57x | ¥99.81 | Standard API >272K input tokens |
-| Google | Gemini 4 Argon | 71.43x | ¥1.33 | 40.00x | ¥26.62 | 71.43x | ¥133.08 | Standard paid tier |
 | Google | Gemini 4 Carbon | 71.43x | ¥1.33 | 40.00x | ¥26.62 | 71.43x | ¥133.08 | Standard paid tier |
 | Google | Gemini 4 Neon | 53.57x | ¥1.00 | 30.00x | ¥19.96 | 53.57x | ¥99.81 | Standard paid tier |
 | Anthropic | Claude Sonnet 5.5 | 35.71x | ¥0.67 | 20.00x | ¥13.31 | 35.71x | ¥66.54 | Standard Claude API global routing |
@@ -67,6 +66,8 @@
 | Xiaomi MiMo | Xiaomi MiMo-V2.6-Flash | 1.00x | ¥0.02 | 1.40x | ¥0.93 | 1.00x | ¥1.86 | Overseas real-time API |
 
 ## 重要说明
+
+- 2026-12-04 复核了全部八家厂商。按已废弃模型排除规则移除已弃用的 Gemini 4 Argon（`gemini-4-argon`）：Google 已在官方 Gemini 价格、模型目录和弃用日程页面将其标为已弃用，自 2026-12-15 起将不再支持在 Google AI Studio 中选用，且 API 请求将自动路由至 Gemini 4 Carbon（`gemini-4-carbon`）并按 Carbon 同价计费。其余已收录模型的缓存命中、输入和输出 token 单价均无变化，也未发现符合收录条件的新模型。已核对 OpenAI Standard 长短上下文表与模型目录（Healthcare 与 Legal 配置在官方目录中仍无独立条目继续排除）、Claude 全球价格与目录、DeepSeek 峰谷价格、Z.AI 最新系列价格（`GLM-5.4`）、Gemini 4 Standard 价格、目录与弃用日程（`Gemini 4 Live`、`Gemini 4 Live Translate` 与 `Gemini Decision 1` 继续排除）、Kimi 内嵌 DocTable 各列与数据行、小米 MiMo 海外实时价格，以及 xAI 全球上下文分层与目录。价格表更新为覆盖 39 款模型、56 条计费记录，各列倍率基准不变。美元兑人民币参考汇率仍为 6.6542（美联储 H.10 于 2026-11-30 发布，观测日期为 2026-11-27）。全部 15 个官方来源（含 Gemini 弃用日程）均首次抓取成功。因存在模型清单移除变更，本次不自动 settle。
 
 - 2026-12-03 复核了全部八家厂商，本次有多项价格与系列变更：（1）Z.AI 正式开放 GLM-5.4（`glm-5.4`，1M 上下文、128K 最大输出）的 Model API 及定价，每百万 tokens 缓存命中／输入／输出为 USD 0.26/1.4/4.4（缓存存储限时免费）；已新增 GLM-5.4，并按最新系列规则同步移除原 GLM-5.3 系列（`GLM-5.3`、`GLM-5.3-Flash`、`GLM-5.3-FlashX`、`GLM-5.3-FlashX-Legal`）。（2）OpenAI 的 GPT-5.6 Sol 促销价于 2026-11-30 后结束，Standard 缓存命中／输入／输出单价调整为短上下文 USD 0.50/5/30、长上下文 USD 1/10/45 / 1M tokens；OpenAI 另将已退役图像模型 GPT Image 1.5/1-mini/chatgpt-image-latest 标记下线并将 GPT-Live-1/GPT-Realtime-2 标记弃用（均在范围之外），Healthcare 与 Legal 配置在官方目录中仍无独立条目继续排除。（3）Google 的 Gemini 4 Argon 与 Gemini 4 Carbon 自 2026-12-01 起结束首发优惠，Standard 付费缓存命中／输入／输出单价调整为 USD 0.20/4/20 / 1M tokens；新列出的 Gemini 4 Live（`gemini-4-live`）与 Gemini 4 Live Translate（`gemini-4-live-translate`）为实时语音／Live 模型且无缓存命中 token 定价，与 Gemini Decision 1 一同排除。已核对 Claude 全球价格与目录（仅移除已弃用的 Opus 4.8 Fast mode、标记 Sonnet 4.5 弃用及 Bedrock Managed Agents／账单 FAQ 措辞调整）、DeepSeek 峰谷价格、Kimi 内嵌 DocTable 各列与数据行、小米 MiMo 海外实时价格，以及 xAI 全球上下文分层与目录（仅侧边栏文档链接更新）。价格表更新为覆盖 40 款模型、57 条计费记录，各列倍率基准不变。美元兑人民币参考汇率更新为 6.6542（美联储 H.10 于 2026-11-30 发布，观测日期为 2026-11-27），并重算人民币约价。全部 14 个官方来源均首次抓取成功。推送后校验 GitHub Pages 时，GitHub API 的 `/actions/runs?head_sha=` 过滤对 `dynamic` Pages 运行返回空列表导致超时；已将 `scripts/check_pages.py` 修复为优先查询最近运行（`/actions/runs?per_page=20`）并在本地精确匹配 `head_sha`（超出最近 20 条时再回退 `?head_sha=`），同时补充回归测试并更新流程文档。因存在新增模型、token 单价变动及已恢复的校验错误，本次不自动 settle。
 
@@ -208,7 +209,7 @@
 - DeepSeek V4.1 Flash 使用官方 ID `deepseek-flash`。低谷缓存命中/输入/输出为 USD `0.003/0.15/0.60`，高峰为 `0.006/0.30/1.20` / 1M tokens。当前由快照 `DeepSeek-V4.1-Flash-1017` 提供服务。旧 `deepseek-v4-flash` 和 `deepseek-v4-flash-vision-exp` 已退役，其别名请求由 V4.1 Flash 服务并按新价计费。V4 Pro 按最新系列规则排除。官方当前高峰时段为周一至周五 UTC `01:00-04:00`、`06:00-10:00`，中国公共假日除外；其余时间、周末及中国公共假日全天均按低谷价计费。
 - Xiaomi MiMo-V2.6-Flash、MiMo-V2.6-Pro 和 MiMo-V2.6-Pro-UltraSpeed 使用官方海外实时 API 价格。MiMo-V2.5 和 MiMo-V2.5-Pro 已于北京时间 `2026-10-21 10:00` 正式下线并从本表移除。国内价格已写入 CSV 备注；缓存写入当前限时免费，Batch 和联网搜索费用未纳入。小米价格页更新时间为 `2026-11-18`。
 - Kimi K3.1 Pro 和 Pro Highspeed 价格已于 2026-10-24 通过官方价格总览核实，均支持自动缓存和 `1,048,576` tokens 上下文。5 分钟/1 小时 TTL 缓存写入费用分别为 Pro USD `2/4`、Highspeed USD `4/8` / 1M tokens，不计入主表，促销和代金券亦排除。API 访问需要成功充值（最低 USD 1）。K3 和 K2.x 按最新系列规则排除。
-- Gemini 4 Argon（`gemini-4-argon`）与 Gemini 4 Carbon（`gemini-4-carbon`）自 `2026-12-01` 起执行官方付费 Standard 价格：缓存命中/输入/输出为每 1M tokens USD `0.20/4/20`（此前截至 `2026-11-30` 的首发优惠价为 USD `0.10/2/10`）。两者均仅支持隐式缓存，因此不涉及显式缓存存储费用。
+- Gemini 4 Carbon（`gemini-4-carbon`）自 `2026-12-01` 起执行官方付费 Standard 价格：缓存命中/输入/输出为每 1M tokens USD `0.20/4/20`（此前截至 `2026-11-30` 的首发优惠价为 USD `0.10/2/10`），且仅支持隐式缓存，因此不涉及显式缓存存储费用。Gemini 4 Argon（`gemini-4-argon`）已被官方标记为已弃用（自 `2026-12-15` 起 API 请求将自动路由至 `gemini-4-carbon`），已按已废弃模型排除规则移除。
 - OpenAI GPT-5.4、GPT-5.5、GPT-5.6 和 GPT-6 使用直接 API Standard 价格。主模型按 `272K` 输入 tokens 阈值拆成短上下文和长上下文行；GPT-5.4 Mini 只列官方短上下文 Standard 价格。GPT-6 Sol 和 Luna 超出该阈值时，整个请求按 2 倍输入/缓存价和 1.5 倍输出价计费。GPT-5.6 Sol 的 Standard 促销价已于 `2026-11-30` 后结束，当前标准价为短上下文 USD `0.50/5/30`、长上下文 USD `1/10/45` / 1M tokens。缓存写入、Batch、Flex、Fast mode 未纳入主表；可用区域处理另加 `10%`，GPT-6 Sol/Luna 的欧盟数据驻留支持 Standard、Fast、Flex 和 Batch；GPT-6.1 Sol 的美国及欧盟数据驻留支持 Fast 和 Ultrafast。
 - Claude Opus 5.5 于 `2026-09-22` 发布，官方 API ID 为 `claude-opus-5-5`。标准缓存命中/输入/输出价为每 1M tokens USD `0.20/4/20`，上下文窗口为 `1M` tokens，最大输出为 `128K` tokens。缓存读取为基础输入价的 0.05 倍；缓存写入、Batch、fast mode 和 US-only inference 加价未纳入。
 - Anthropic Claude 使用标准 Claude API 全球路由价格。Claude Opus 5 已公开可用，官方 API ID 为 `claude-opus-5`，上下文窗口为 `1M` tokens，最大输出为 `128K` tokens。Claude Sonnet 5 的首发价（每 1M tokens 输入 USD 2、缓存命中 USD 0.20、输出 USD 10）现已成为标准价；Anthropic 已取消原定于 `2026-09-01` 的涨价。Claude Fable 5 和 Fable 5.1 已公开可用；Claude Mythos 5 和 Mythos 5.1 是 Project Glasswing limited availability。缓存写入、US-only inference、云市场价格和 fast mode premium 未折入主表。Opus 4.7 及更新 Opus、Claude Fable 5、Claude Mythos 5 和 Claude Sonnet 5 使用新版 tokenizer。
