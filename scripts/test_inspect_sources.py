@@ -49,6 +49,50 @@ class SourceInspectionTests(unittest.TestCase):
         text, _ = readable(page)
         self.assertEqual(text, pricing.replace('&quot;', '"'))
 
+    def test_output_option_inside_source_dir_writes_utf8_and_skips_self(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'sample.txt').write_text('价格 $10', encoding='utf-8')
+            summary = root / 'inspect_summary.txt'
+            summary.write_bytes(b'\xff\xfe')
+            command = [sys.executable, '-X', 'utf8', str(Path(__file__).with_name('inspect_sources.py')),
+                       str(root), '--output', str(summary)]
+            subprocess.run(command, capture_output=True, encoding='utf-8', check=True)
+            content = summary.read_text(encoding='utf-8')
+            self.assertIn('SOURCE sample', content)
+            self.assertNotIn('SOURCE inspect_summary', content)
+            self.assertFalse((root / 'inspect_summary.clean').exists())
+            self.assertEqual((root / 'sample.clean').read_text(encoding='utf-8'), '价格 $10')
+
+    def test_direct_stdout_redirection_inside_source_dir_skips_target(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'sample.txt').write_text('price $5', encoding='utf-8')
+            redirected = root / 'redirected.txt'
+            command = [sys.executable, '-X', 'utf8', str(Path(__file__).with_name('inspect_sources.py')),
+                       str(root)]
+            with redirected.open('wb') as handle:
+                handle.write(b'\xff\xfe')
+                handle.flush()
+                handle.seek(0)
+                subprocess.run(command, stdout=handle, stderr=subprocess.PIPE, check=True)
+            content = redirected.read_text(encoding='utf-8')
+            self.assertIn('SOURCE sample', content)
+            self.assertNotIn('SOURCE redirected', content)
+            self.assertFalse((root / 'redirected.clean').exists())
+
+    def test_non_utf8_source_file_reports_path_and_output_hint(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            bad = root / 'bom_redirect.txt'
+            bad.write_bytes(b'\xff\xfe')
+            command = [sys.executable, '-X', 'utf8', str(Path(__file__).with_name('inspect_sources.py')),
+                       str(root)]
+            result = subprocess.run(command, capture_output=True, encoding='utf-8')
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('bom_redirect.txt', result.stderr)
+            self.assertIn('--output', result.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()
