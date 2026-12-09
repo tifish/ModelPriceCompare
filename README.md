@@ -2,7 +2,7 @@
 
 [English](README.md) | [中文](README.zh-CN.md) | Interactive web page (sortable, provider filters): [tifish.github.io/ModelPriceCompare](https://tifish.github.io/ModelPriceCompare/)
 
-Generated: 2026-12-09
+Generated: 2026-12-10
 
 All prices are normalized to USD per 1M tokens. Multipliers use the cheapest model in each price category as `1.00x`: Xiaomi MiMo-V2.6-Flash sets the cache-hit and output baselines (USD 0.0028 and 0.28), while GPT-6 Luna (short context) and Claude Haiku 5.5 (short context) share the input baseline (USD 0.10).
 
@@ -66,6 +66,8 @@ All prices are normalized to USD per 1M tokens. Multipliers use the cheapest mod
 | Xiaomi MiMo | Xiaomi MiMo-V2.6-Flash | 1.00x | $0.0028 | 1.40x | $0.14 | 1.00x | $0.28 | Overseas real-time API |
 
 ## Important Notes
+
+- Rechecked all eight providers on 2026-12-10. Coverage remains 39 models and 56 price rows, with no qualifying new models, deprecations of included models, or changes to cache-hit, input, or output token prices. Verified OpenAI Standard short/long-context tables, catalog, and deprecations (Healthcare and Legal model configurations remain without standalone catalog entries and are excluded), Claude global pricing and catalog, DeepSeek peak/off-peak rates, Z.AI latest-series pricing (`GLM-5.4`), Gemini 4 Standard pricing, catalog, and deprecations (`Gemini Nano Banana 3`, deprecated `Gemini 4 Argon`, `Gemini 4 Live`, `Gemini 4 Live Translate`, and `Gemini Decision 1` remain excluded), Kimi embedded DocTable columns and rows and models catalog, Xiaomi MiMo overseas real-time rates, and xAI global context tiers and catalog. Latest-series scope and exclusions are unchanged. USD/CNY remains 6.6701 (Federal Reserve H.10 released 2026-12-07, observation 2026-12-04). All 17 official sources were fetched successfully on the first attempt.
 
 - Rechecked all eight providers on 2026-12-09. Coverage remains 39 models and 56 price rows, with no qualifying new models, deprecations of included models, or changes to cache-hit, input, or output token prices. Verified OpenAI Standard short/long-context tables, catalog, and deprecations (Healthcare and Legal model configurations remain without standalone catalog entries and are excluded), Claude global pricing and catalog, DeepSeek peak/off-peak rates, Z.AI latest-series pricing (`GLM-5.4`), Gemini 4 Standard pricing, catalog, and deprecations (newly released image model `Gemini Nano Banana 3` is excluded alongside deprecated `Gemini 4 Argon`, `Gemini 4 Live`, `Gemini 4 Live Translate`, and `Gemini Decision 1`), Kimi embedded DocTable columns and rows and models catalog, Xiaomi MiMo overseas real-time rates, and xAI global context tiers and catalog. Latest-series scope and exclusions are unchanged. Updated USD/CNY to 6.6701 (Federal Reserve H.10 released 2026-12-07, observation 2026-12-04) and recalculated CNY amounts. All 17 official sources were fetched successfully on the first attempt.
 
