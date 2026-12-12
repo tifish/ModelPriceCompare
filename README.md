@@ -2,7 +2,7 @@
 
 [English](README.md) | [中文](README.zh-CN.md) | Interactive web page (sortable, provider filters): [tifish.github.io/ModelPriceCompare](https://tifish.github.io/ModelPriceCompare/)
 
-Generated: 2026-12-11
+Generated: 2026-12-13
 
 All prices are normalized to USD per 1M tokens. Multipliers use the cheapest model in each price category as `1.00x`: Xiaomi MiMo-V2.6-Flash sets the cache-hit and output baselines (USD 0.0028 and 0.28), while GPT-6 Luna (short context) and Claude Haiku 5.5 (short context) share the input baseline (USD 0.10).
 
@@ -17,6 +17,7 @@ All prices are normalized to USD per 1M tokens. Multipliers use the cheapest mod
 | OpenAI | GPT-6 Astra (short context) | 357.14x | $1 | 100.00x | $10 | 178.57x | $50 | Standard API <=272K input tokens |
 | OpenAI | GPT-5.6 Sol (long context) | 357.14x | $1 | 100.00x | $10 | 160.71x | $45 | Standard API >272K input tokens |
 | OpenAI | GPT-6.2 Astra (long context) | 285.71x | $0.8 | 160.00x | $16 | 214.29x | $60 | Standard API >272K input tokens |
+| OpenAI | GPT-6.3 Astra (long context) | 285.71x | $0.8 | 160.00x | $16 | 214.29x | $60 | Standard API >272K input tokens |
 | xAI | Grok 4.5 (long context) | 214.29x | $0.6 | 40.00x | $4 | 42.86x | $12 | Standard global API >=200K input tokens |
 | xAI | Grok 4.7 (short context) | 178.57x | $0.5 | 20.00x | $2 | 21.43x | $6 | Standard global API <200K input tokens |
 | xAI | Grok 4.6 (short context) | 178.57x | $0.5 | 20.00x | $2 | 21.43x | $6 | Standard global API <200K input tokens |
@@ -29,6 +30,7 @@ All prices are normalized to USD per 1M tokens. Multipliers use the cheapest mod
 | OpenAI | GPT-6 Sol (long context) | 142.86x | $0.4 | 40.00x | $4 | 53.57x | $15 | Standard API >272K input tokens |
 | OpenAI | GPT-5.6 Terra (long context) | 142.86x | $0.4 | 40.00x | $4 | 64.29x | $18 | Standard API >272K input tokens |
 | OpenAI | GPT-6.2 Astra (short context) | 142.86x | $0.4 | 80.00x | $8 | 142.86x | $40 | Standard API <=272K input tokens |
+| OpenAI | GPT-6.3 Astra (short context) | 142.86x | $0.4 | 80.00x | $8 | 142.86x | $40 | Standard API <=272K input tokens |
 | xAI | Grok 4.5 (short context) | 107.14x | $0.3 | 20.00x | $2 | 21.43x | $6 | Standard global API <200K input tokens |
 | Z.AI | GLM-5.4 | 92.86x | $0.26 | 14.00x | $1.4 | 15.71x | $4.4 | Standard API |
 | OpenAI | GPT-5.4 (short context) | 89.29x | $0.25 | 25.00x | $2.5 | 53.57x | $15 | Standard API <=272K input tokens |
@@ -66,6 +68,8 @@ All prices are normalized to USD per 1M tokens. Multipliers use the cheapest mod
 | Xiaomi MiMo | Xiaomi MiMo-V2.6-Flash | 1.00x | $0.0028 | 1.40x | $0.14 | 1.00x | $0.28 | Overseas real-time API |
 
 ## Important Notes
+
+- Rechecked all eight providers on 2026-12-13. Added OpenAI GPT-6.3 Astra (`gpt-6.3-astra`), confirmed by the official pricing table, model catalog, and model page: Standard cache-hit/input/output rates are USD 0.40/8/40 per 1M tokens for short context (<=272K input tokens) and USD 0.80/16/60 for long context (>272K input tokens), with a 1,050,000-token context window (922,000 max input, 128,000 max output). Newly listed OpenAI image models `GPT-Image-2.6 Sunburst` and `GPT-Image-2.6 Flare` (image-only) and `gpt-6.3-astra-healthcare` (Healthcare model configuration without a standalone catalog entry) are excluded alongside existing Healthcare and Legal configurations. Coverage is now 40 models and 58 price rows, with multiplier baselines unchanged. No other qualifying new models, deprecations of included models, or changes to cache-hit, input, or output token prices were found across OpenAI, Anthropic/Claude, DeepSeek, Z.AI (`GLM-5.4`), Google Gemini 4 (upcoming 2027-01-12 cache-write billing notice does not change current token rates; `Gemini Transcribe 1`, `Gemini Transcribe Live 1`, `Gemini Nano Banana 3`, deprecated `Gemini 4 Argon`, `Gemini 4 Live`, `Gemini 4 Live Translate`, and `Gemini Decision 1` remain excluded), Moonshot AI / Kimi (embedded DocTable columns/rows and models catalog), Xiaomi MiMo overseas real-time rates, and xAI global context tiers and catalog. USD/CNY remains 6.6701 (Federal Reserve H.10 released 2026-12-07, observation 2026-12-04). All 18 official sources (including the `gpt-6.3-astra` model page) were fetched successfully on the first attempt. Not eligible for automatic settle due to the newly added model.
 
 - Rechecked all eight providers on 2026-12-11. Coverage remains 39 models and 56 price rows, with no qualifying new models, deprecations of included models, or changes to cache-hit, input, or output token prices. Verified OpenAI Standard short/long-context tables, catalog, and deprecations (Healthcare and Legal model configurations remain without standalone catalog entries and are excluded), Claude global pricing and catalog, DeepSeek peak/off-peak rates, Z.AI latest-series pricing (`GLM-5.4`), Gemini 4 Standard pricing, catalog, and deprecations (newly released audio transcription models `Gemini Transcribe 1` and `Gemini Transcribe Live 1` are excluded alongside `Gemini Nano Banana 3`, deprecated `Gemini 4 Argon`, `Gemini 4 Live`, `Gemini 4 Live Translate`, and `Gemini Decision 1`), Kimi embedded DocTable columns and rows and models catalog, Xiaomi MiMo overseas real-time rates, and xAI global context tiers and catalog. Latest-series scope and exclusions are unchanged. USD/CNY remains 6.6701 (Federal Reserve H.10 released 2026-12-07, observation 2026-12-04). All 17 official sources were fetched successfully on the first attempt.
 
@@ -285,3 +289,4 @@ All prices are normalized to USD per 1M tokens. Multipliers use the cheapest mod
 - GPT-6.2 Astra: https://developers.openai.com/api/docs/models/gpt-6.2-astra
 - GPT-6.2 Sol: https://developers.openai.com/api/docs/models/gpt-6.2-sol
 - Z.AI GLM-5.4: https://docs.z.ai/guides/llm/glm-5.4
+- GPT-6.3 Astra: https://developers.openai.com/api/docs/models/gpt-6.3-astra

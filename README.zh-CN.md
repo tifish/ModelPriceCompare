@@ -2,7 +2,7 @@
 
 [English](README.md) | [中文](README.zh-CN.md) | 交互式网页（可排序、按提供方筛选）：[tifish.github.io/ModelPriceCompare](https://tifish.github.io/ModelPriceCompare/)
 
-生成日期：2026-12-11
+生成日期：2026-12-13
 
 所有价格统一为人民币约价 / 1M tokens。主表统一采用海外 API 美元价格，按 `1 USD = 6.6701 CNY` 近似换算。倍率按每个价格类别分别计算，以该类别中最便宜的模型作为 `1.00x`：Xiaomi MiMo-V2.6-Flash 为缓存命中和输出基准（美元 0.0028 和 0.28），GPT-6 Luna（短上下文）与 Claude Haiku 5.5（短上下文）并列输入基准（美元 0.10）。
 
@@ -17,6 +17,7 @@
 | OpenAI | GPT-6 Astra（短上下文） | 357.14x | ¥6.67 | 100.00x | ¥66.70 | 178.57x | ¥333.51 | Standard API <=272K input tokens |
 | OpenAI | GPT-5.6 Sol（长上下文） | 357.14x | ¥6.67 | 100.00x | ¥66.70 | 160.71x | ¥300.15 | Standard API >272K input tokens |
 | OpenAI | GPT-6.2 Astra（长上下文） | 285.71x | ¥5.34 | 160.00x | ¥106.72 | 214.29x | ¥400.21 | Standard API >272K input tokens |
+| OpenAI | GPT-6.3 Astra（长上下文） | 285.71x | ¥5.34 | 160.00x | ¥106.72 | 214.29x | ¥400.21 | Standard API >272K input tokens |
 | xAI | Grok 4.5（长上下文） | 214.29x | ¥4.00 | 40.00x | ¥26.68 | 42.86x | ¥80.04 | Standard global API >=200K input tokens |
 | xAI | Grok 4.7（短上下文） | 178.57x | ¥3.34 | 20.00x | ¥13.34 | 21.43x | ¥40.02 | Standard global API <200K input tokens |
 | xAI | Grok 4.6（短上下文） | 178.57x | ¥3.34 | 20.00x | ¥13.34 | 21.43x | ¥40.02 | Standard global API <200K input tokens |
@@ -29,6 +30,7 @@
 | OpenAI | GPT-6 Sol（长上下文） | 142.86x | ¥2.67 | 40.00x | ¥26.68 | 53.57x | ¥100.05 | Standard API >272K input tokens |
 | OpenAI | GPT-5.6 Terra（长上下文） | 142.86x | ¥2.67 | 40.00x | ¥26.68 | 64.29x | ¥120.06 | Standard API >272K input tokens |
 | OpenAI | GPT-6.2 Astra（短上下文） | 142.86x | ¥2.67 | 80.00x | ¥53.36 | 142.86x | ¥266.80 | Standard API <=272K input tokens |
+| OpenAI | GPT-6.3 Astra（短上下文） | 142.86x | ¥2.67 | 80.00x | ¥53.36 | 142.86x | ¥266.80 | Standard API <=272K input tokens |
 | xAI | Grok 4.5（短上下文） | 107.14x | ¥2.00 | 20.00x | ¥13.34 | 21.43x | ¥40.02 | Standard global API <200K input tokens |
 | Z.AI | GLM-5.4 | 92.86x | ¥1.73 | 14.00x | ¥9.34 | 15.71x | ¥29.35 | Standard API |
 | OpenAI | GPT-5.4（短上下文） | 89.29x | ¥1.67 | 25.00x | ¥16.68 | 53.57x | ¥100.05 | Standard API <=272K input tokens |
@@ -66,6 +68,8 @@
 | Xiaomi MiMo | Xiaomi MiMo-V2.6-Flash | 1.00x | ¥0.02 | 1.40x | ¥0.93 | 1.00x | ¥1.87 | Overseas real-time API |
 
 ## 重要说明
+
+- 2026-12-13 复核了全部八家厂商。新增 OpenAI GPT-6.3 Astra（`gpt-6.3-astra`），经官方价格表、模型目录及模型详情页确认：Standard 短上下文（≤272K 输入 tokens）缓存命中／输入／输出单价为 USD 0.40/8/40 / 1M tokens，长上下文（>272K 输入 tokens）为 USD 0.80/16/60 / 1M tokens，上下文窗口 1,050,000 tokens（最大输入 922,000、最大输出 128,000）。OpenAI 同批新增的纯图像模型 `GPT-Image-2.6 Sunburst` 与 `GPT-Image-2.6 Flare`，以及在官方目录中无独立条目的医疗配置 `gpt-6.3-astra-healthcare`，均与原有 Healthcare/Legal 配置一同排除。价格表更新为覆盖 40 款模型、58 条计费记录，各列倍率基准不变。OpenAI 既有模型及 Anthropic/Claude、DeepSeek、Z.AI（`GLM-5.4`）、Google Gemini 4（新增 2027-01-12 生效的缓存写入计费预告不影响当前 token 单价；`Gemini Transcribe 1`、`Gemini Transcribe Live 1`、`Gemini Nano Banana 3`、已弃用的 `Gemini 4 Argon`、`Gemini 4 Live`、`Gemini 4 Live Translate` 与 `Gemini Decision 1` 继续排除）、Moonshot AI / Kimi（内嵌 DocTable 各列与数据行及模型目录）、小米 MiMo 海外实时价格，以及 xAI 全球上下文分层与目录均无其他符合收录条件的新模型、已收录模型弃用或缓存命中、输入和输出 token 单价变化。美元兑人民币参考汇率仍为 6.6701（美联储 H.10 于 2026-12-07 发布，观测日期为 2026-12-04）。全部 18 个官方来源（含 `gpt-6.3-astra` 模型详情页）均首次抓取成功。因存在新增模型，本次不自动 settle。
 
 - 2026-12-11 复核了全部八家厂商。价格表仍覆盖 39 款模型、56 条计费记录，未发现符合收录条件的新模型、已收录模型弃用或缓存命中、输入和输出 token 单价变化。已核对 OpenAI Standard 长短上下文表、模型目录与弃用日程（Healthcare 与 Legal 配置在官方目录中仍无独立条目继续排除）、Claude 全球价格与目录、DeepSeek 峰谷价格、Z.AI 最新系列价格（`GLM-5.4`）、Gemini 4 Standard 价格、目录与弃用日程（新发布的音频转写模型 `Gemini Transcribe 1` 与 `Gemini Transcribe Live 1` 以及图像模型 `Gemini Nano Banana 3`、已弃用的 `Gemini 4 Argon`、`Gemini 4 Live`、`Gemini 4 Live Translate`、`Gemini Decision 1` 均排除）、Kimi 内嵌 DocTable 各列、数据行及模型目录、小米 MiMo 海外实时价格，以及 xAI 全球上下文分层与目录。最新系列范围与排除项均无变化。美元兑人民币参考汇率仍为 6.6701（美联储 H.10 于 2026-12-07 发布，观测日期为 2026-12-04）。全部 17 个官方来源均首次抓取成功。
 
@@ -286,3 +290,4 @@
 - GPT-6.2 Astra: https://developers.openai.com/api/docs/models/gpt-6.2-astra
 - GPT-6.2 Sol: https://developers.openai.com/api/docs/models/gpt-6.2-sol
 - Z.AI GLM-5.4: https://docs.z.ai/guides/llm/glm-5.4
+- GPT-6.3 Astra: https://developers.openai.com/api/docs/models/gpt-6.3-astra

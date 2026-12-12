@@ -37,3 +37,4 @@ GPT-6.2 Astra
 GPT-6.2 Sol
 Gemini 4 Neon
 Gemini 4 Hydrogen
+GPT-6.3 Astra
