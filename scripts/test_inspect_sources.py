@@ -93,6 +93,37 @@ class SourceInspectionTests(unittest.TestCase):
             self.assertIn('bom_redirect.txt', result.stderr)
             self.assertIn('--output', result.stderr)
 
+    def test_list_previous_finds_snapshot_dirs_and_excludes_current(self):
+        import os
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            current = root / 'current'
+            older = root / 'snap-old'
+            newer = root / 'snap-new'
+            unrelated = root / 'unrelated'
+            for folder in (current, older, newer, unrelated):
+                folder.mkdir()
+            (current / 'openai-pricing.txt').write_text('x', encoding='utf-8')
+            (current / 'fx.txt').write_text('x', encoding='utf-8')
+            (older / 'anthropic.txt').write_text('x', encoding='utf-8')
+            (older / 'fed.txt').write_text('x', encoding='utf-8')
+            (newer / 'claude-pricing.txt').write_text('x', encoding='utf-8')
+            (newer / 'fx.txt').write_text('x', encoding='utf-8')
+            (unrelated / 'notes.txt').write_text('x', encoding='utf-8')
+            os.utime(older, (1000, 1000))
+            os.utime(newer, (2000, 2000))
+            command = [sys.executable, '-X', 'utf8', str(Path(__file__).with_name('inspect_sources.py')),
+                       str(current), '--list-previous', str(root)]
+            result = subprocess.run(command, capture_output=True, encoding='utf-8', check=True)
+            lines = [line for line in result.stdout.splitlines() if line.startswith('SNAPSHOT_DIR ')]
+            self.assertEqual(len(lines), 2)
+            self.assertIn('snap-new', lines[0])
+            self.assertIn('claude-pricing, fx', lines[0])
+            self.assertIn('snap-old', lines[1])
+            self.assertIn('anthropic, fed', lines[1])
+            self.assertNotIn('current', result.stdout)
+            self.assertNotIn('unrelated', result.stdout)
+
 
 if __name__ == '__main__':
     unittest.main()

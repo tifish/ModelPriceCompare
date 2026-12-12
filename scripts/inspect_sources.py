@@ -1,6 +1,7 @@
 """Inspect fetched HTML without shell-embedded parsing or executing page scripts.
 
 Usage: python -X utf8 scripts/inspect_sources.py SOURCE_DIR [--previous DIR] [--output PATH]
+       python -X utf8 scripts/inspect_sources.py [SOURCE_DIR] --list-previous PARENT_DIR
 Writes readable .clean files and prints (or writes UTF-8) bounded text diffs and model links.
 Embedded pricing data still needs separate inspection in the original source.
 """
@@ -75,22 +76,70 @@ def _is_same_target(path, output_path, stdout_stat):
     return False
 
 
+SNAPSHOT_KEYWORDS = (
+    'openai', 'claude', 'anthropic', 'deepseek', 'zai', 'glm',
+    'gemini', 'kimi', 'mimo', 'xai', 'grok', 'fx', 'fed',
+)
+
+
+def find_snapshot_dirs(parent_dir, exclude=None, limit=10):
+    excluded = exclude.resolve() if exclude else None
+    matches = []
+    try:
+        entries = list(parent_dir.iterdir())
+    except OSError:
+        return matches
+    for entry in entries:
+        try:
+            if not entry.is_dir():
+                continue
+            if excluded is not None and entry.resolve() == excluded:
+                continue
+            stems = [path.stem for path in sorted(entry.glob('*.txt'))]
+            matched = [s for s in stems if any(key in s.lower() for key in SNAPSHOT_KEYWORDS)]
+            if len(matched) >= 2:
+                matches.append((entry.stat().st_mtime, entry, stems))
+        except OSError:
+            continue
+    matches.sort(key=lambda item: item[0], reverse=True)
+    return [(entry, stems) for _, entry, stems in matches[:limit]]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('source_dir', type=Path)
+    parser.add_argument('source_dir', nargs='?', type=Path)
     parser.add_argument('--previous', type=Path)
     parser.add_argument('--previous-name', action='append', default=[], metavar='CURRENT=OLD',
                         help='Map renamed source snapshots explicitly')
+    parser.add_argument('--list-previous', type=Path, metavar='PARENT_DIR',
+                        help='List recent snapshot directories under PARENT_DIR (excluding SOURCE_DIR) and exit')
     parser.add_argument('--output', type=Path,
                         help='Write UTF-8 inspection summary to a file instead of stdout')
     args = parser.parse_args()
-    names = dict(item.split('=', 1) for item in args.previous_name)
+    if not args.source_dir and not args.list_previous:
+        parser.error('Provide SOURCE_DIR or --list-previous PARENT_DIR')
     output_path = args.output.resolve() if args.output else None
-    stdout_stat = None if output_path else _stdout_file_stat()
     lines = []
 
     def emit(*parts):
         lines.append(' '.join(str(part) for part in parts))
+
+    if args.list_previous:
+        candidates = find_snapshot_dirs(args.list_previous, exclude=args.source_dir)
+        if not candidates:
+            emit('NO PREVIOUS SNAPSHOT DIRS:', args.list_previous)
+        for directory, stems in candidates:
+            emit('SNAPSHOT_DIR', directory, f'({len(stems)} files):', ', '.join(stems))
+        summary = '\n'.join(lines) + ('\n' if lines else '')
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(summary, encoding='utf-8')
+        else:
+            sys.stdout.write(summary)
+        return
+
+    names = dict(item.split('=', 1) for item in args.previous_name)
+    stdout_stat = None if output_path else _stdout_file_stat()
 
     for path in sorted(args.source_dir.glob('*.txt')):
         if _is_same_target(path, output_path, stdout_stat):

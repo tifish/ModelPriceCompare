@@ -4,7 +4,7 @@
 
 ## Windows 环境预检
 
-- PowerShell 工具调用使用 `login: false`（外部启动使用 `-NoProfile`），避免用户 profile 被执行策略拦截。读取中文时显式指定 `Get-Content -Encoding utf8`，输出前设置 `$OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new()`。不修改机器执行策略。Windows PowerShell 5.1 不支持 `&&` 语句分隔符；串联依赖命令时不要使用 `&&`，改用逐行命令配合 `if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }`，或直接使用 Python 组合选项（如 `update_verification.py --build-and-validate`）。
+- PowerShell 工具调用使用 `login: false`（外部启动使用 `-NoProfile`），避免用户 profile 被执行策略拦截。读取中文时显式指定 `Get-Content -Encoding utf8`，输出前设置 `$OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new()`。不修改机器执行策略。Windows PowerShell 5.1 不支持 `&&` 语句分隔符；串联依赖命令时不要使用 `&&`，改用逐行命令配合 `if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }`，或直接使用 Python 组合选项（如 `update_verification.py --build-and-validate`）。在 PowerShell 命令模式下用 `-or`/`-and` 组合 cmdlet（例如 `Test-Path`）时必须加括号 `(Test-Path ...) -or (Test-Path ...)`，否则 `-or` 会被解析为 cmdlet 参数并报错。
 - 先检查解释器路径和版本。`WindowsApps/python.exe` 可能只是商店占位程序，不能当作可用 Python。优先检查 `py -3`；不可用时定位本机已有 Python，验证版本及标准库后用该解释器的绝对路径运行本文命令（PowerShell 使用 `&`）。不把机器专属路径写入共享脚本，不为此改全局 PATH 或自动安装环境。
 - 提交前先用 `git ls-remote origin refs/heads/main` 检查连接。若 SSH 明确报代理程序不存在，检查 `~/.ssh/config` 中 ProxyCommand 的目标路径。仅在确认直接连接可用后，可用仓库局部 `git config --local core.sshCommand 'ssh -o ProxyCommand=none -o BatchMode=yes -o ConnectTimeout=15'` 固化备用路径；不改全局 SSH 配置。保持主机密钥验证。直连仍失败时报告阻塞，不盲目重试 push。
 - 提交前检查 `git var GIT_AUTHOR_IDENT`。身份未配置时，核对仓库近期提交；在已有上下文明确支持且身份一致时，仅在仓库局部设置 `user.name` 和 `user.email`，不修改全局配置，不把用户邮箱写进共享脚本。身份有歧义则询问用户，不编造。
@@ -25,7 +25,7 @@
 
 ## 报告更新与验证
 
-历史快照文件名可能不同（例如 `anthropic`/`claude`、`catalog`/`openai-models`、`fed`/`fx`）。先列出上一目录的文件，再用 `inspect_sources.py --previous-name CURRENT=OLD` 显式映射；工具会报告缺失快照，不能将未比较的来源称为无变化。直接读取历史文件前先确认其存在。工具同时比较原始全文、HTML 表格和 Kimi DocTable 片段，避免可读文本漏掉内嵌价格。
+历史快照文件名可能不同（例如 `anthropic`/`claude`、`catalog`/`openai-models`、`fed`/`fx`）。查找并列出上一目录的文件时，优先运行 `python -X utf8 scripts/inspect_sources.py [CURRENT_DIR] --list-previous "$env:TEMP"`，不要在 PowerShell 中手写 `Where-Object { Test-Path ... -or ... }` 过滤目录；随后用 `inspect_sources.py --previous DIR --previous-name CURRENT=OLD` 显式映射。工具会报告缺失快照，不能将未比较的来源称为无变化。直接读取历史文件前先确认其存在。工具同时比较原始全文、HTML 表格和 Kimi DocTable 片段，避免可读文本漏掉内嵌价格。
 
 抓取后可运行 `python -X utf8 scripts/inspect_sources.py OUTPUT_DIR --previous PREVIOUS_DIR --output SUMMARY_PATH`（无需保存摘要时可省略 `--output`），生成可读 `.clean` 文本、来源差异和模型详情链接。需要保存检查摘要时始终使用 `--output PATH` 直接写入 UTF-8，不要用 Windows PowerShell 5.1 的 `>` 重定向到 `OUTPUT_DIR` 内的 `.txt` 文件（PowerShell `>` 默认写入 UTF-16LE BOM，会被 `*.txt` 扫描并导致解码失败）。此前即使是 `python -c` 中的正则引号也曾触发 PowerShell 解析错误；HTML、正则和差异解析统一使用脚本文件，不再把复杂解析嵌入 shell 参数。脚本跳过 script/style 和超长 hydration 文本，不执行网页代码；它只辅助检查，不能替代对原始内嵌价格表（如 Kimi DocTable）的核验，也不能把忽略的内容视为无变化。
 
