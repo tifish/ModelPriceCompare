@@ -1,6 +1,6 @@
 """Verify GitHub Pages build and deploy status for a specific commit via public REST API.
 
-Usage: python -X utf8 scripts/check_pages.py --sha SHA [--repo OWNER/REPO] [--attempts 12] [--interval 10]
+Usage: python -X utf8 scripts/check_pages.py --sha SHA [--repo OWNER/REPO] [--attempts 24] [--interval 10]
 Uses the public GitHub API without requiring gh CLI authentication.
 """
 
@@ -12,6 +12,8 @@ import time
 from fetch_official import fetch
 
 DEFAULT_REPO = "tifish/ModelPriceCompare"
+DEFAULT_ATTEMPTS = 24
+DEFAULT_INTERVAL = 10.0
 REQUIRED_JOBS = ("build", "deploy")
 
 
@@ -25,7 +27,14 @@ def find_pages_run(runs, sha):
     return None
 
 
-def check_pages(sha, repo=DEFAULT_REPO, attempts=12, interval=10, fetch_fn=fetch, sleep_fn=time.sleep):
+def check_pages(
+    sha,
+    repo=DEFAULT_REPO,
+    attempts=DEFAULT_ATTEMPTS,
+    interval=DEFAULT_INTERVAL,
+    fetch_fn=fetch,
+    sleep_fn=time.sleep,
+):
     if not sha or not all(c in "0123456789abcdefABCDEF" for c in sha) or len(sha) < 7:
         raise ValueError(f"Invalid commit SHA: {sha!r}")
     # GitHub's ?head_sha= filter can return empty for dynamic Pages runs; fetch recent runs and match head_sha locally.
@@ -80,15 +89,19 @@ def check_pages(sha, repo=DEFAULT_REPO, attempts=12, interval=10, fetch_fn=fetch
     }
 
 
-def main():
-    sys.stdout.reconfigure(encoding="utf-8")
-    sys.stderr.reconfigure(encoding="utf-8")
+def build_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sha", required=True)
     parser.add_argument("--repo", default=DEFAULT_REPO)
-    parser.add_argument("--attempts", type=int, default=12)
-    parser.add_argument("--interval", type=float, default=10.0)
-    args = parser.parse_args()
+    parser.add_argument("--attempts", type=int, default=DEFAULT_ATTEMPTS)
+    parser.add_argument("--interval", type=float, default=DEFAULT_INTERVAL)
+    return parser
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+    args = build_parser().parse_args()
     try:
         result = check_pages(args.sha, repo=args.repo, attempts=args.attempts, interval=args.interval)
         print(json.dumps(result, ensure_ascii=False))

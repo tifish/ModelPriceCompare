@@ -4,7 +4,7 @@ import json
 import unittest
 from unittest.mock import Mock
 
-from check_pages import check_pages
+from check_pages import DEFAULT_ATTEMPTS, DEFAULT_INTERVAL, build_parser, check_pages
 
 SHA = "71341547ab443f67afbb0c2bce755c7a65a1e97b"
 OTHER_SHA = "7bbee1393b25d1305413f4203cc1a651a71eff76"
@@ -119,6 +119,30 @@ class CheckPagesTests(unittest.TestCase):
         result = check_pages(SHA, attempts=1, interval=0, fetch_fn=fetch_fn, sleep_fn=Mock())
         self.assertEqual(result["sha"], SHA)
         self.assertIn(f"head_sha={SHA}", fetch_fn.call_args_list[1].args[0])
+
+    def test_default_wait_budget_handles_slow_pages_build(self):
+        args = build_parser().parse_args(["--sha", SHA])
+        self.assertEqual(args.attempts, DEFAULT_ATTEMPTS)
+        self.assertEqual(args.interval, DEFAULT_INTERVAL)
+        self.assertGreaterEqual(DEFAULT_ATTEMPTS, 24)
+        jobs_payload = {
+            "jobs": [
+                {"name": "build", "status": "completed", "conclusion": "success"},
+                {"name": "deploy", "status": "completed", "conclusion": "success"},
+            ]
+        }
+        responses = [
+            (json.dumps({"workflow_runs": [make_run(status="in_progress", conclusion=None)]}), {})
+            for _ in range(14)
+        ] + [
+            (json.dumps({"workflow_runs": [make_run(status="completed", conclusion="success")]}), {}),
+            (json.dumps(jobs_payload), {}),
+        ]
+        fetch_fn = Mock(side_effect=responses)
+        sleep_fn = Mock()
+        result = check_pages(SHA, fetch_fn=fetch_fn, sleep_fn=sleep_fn)
+        self.assertEqual(result["conclusion"], "success")
+        self.assertEqual(sleep_fn.call_count, 14)
 
 
 if __name__ == "__main__":
