@@ -4,7 +4,12 @@ import sys
 import tempfile
 from pathlib import Path
 
-from inspect_sources import readable
+from inspect_sources import (
+    extract_html_table_texts,
+    extract_html_tables,
+    extract_kimi_doctables,
+    readable,
+)
 
 
 class SourceInspectionTests(unittest.TestCase):
@@ -123,6 +128,48 @@ class SourceInspectionTests(unittest.TestCase):
             self.assertIn('anthropic, fed', lines[1])
             self.assertNotIn('current', result.stdout)
             self.assertNotIn('unrelated', result.stdout)
+
+    def test_html_table_text_distinguishes_attribute_churn_from_price_changes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            current, old = root / 'current', root / 'old'
+            current.mkdir()
+            old.mkdir()
+            old_html = '<!doctype html><html><body><table><tr><td id="a1">$8</td></tr></table></body></html>'
+            same_text_html = '<!doctype html><html><body><table><tr><td id="b2">$8</td></tr></table></body></html>'
+            changed_price_html = '<!doctype html><html><body><table><tr><td id="b2">$9</td></tr></table></body></html>'
+            (old / 'claude.txt').write_text(old_html, encoding='utf-8')
+            (current / 'claude.txt').write_text(same_text_html, encoding='utf-8')
+            command = [sys.executable, '-X', 'utf8', str(Path(__file__).with_name('inspect_sources.py')),
+                       str(current), '--previous', str(old)]
+            attr_only = subprocess.run(command, capture_output=True, encoding='utf-8', check=True)
+            self.assertIn('HTML tables unchanged: False', attr_only.stdout)
+            self.assertIn('HTML table text unchanged: True', attr_only.stdout)
+            (current / 'claude.txt').write_text(changed_price_html, encoding='utf-8')
+            price_changed = subprocess.run(command, capture_output=True, encoding='utf-8', check=True)
+            self.assertIn('HTML tables unchanged: False', price_changed.stdout)
+            self.assertIn('HTML table text unchanged: False', price_changed.stdout)
+            self.assertEqual(len(extract_html_tables(old_html)), 1)
+            self.assertEqual(extract_html_table_texts(old_html), ['$8'])
+
+    def test_kimi_doctable_extraction_ignores_trailing_prose_and_catches_price_edits(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            current, old = root / 'current', root / 'old'
+            current.mkdir()
+            old.mkdir()
+            table_v1 = '_jsx(DocTable,{columns:[{title:_jsx(Tooltip,{children:`Cached Input`})}],rows:[[`kimi-k3.1-pro`,`$2.00`]]})'
+            table_v2 = '_jsx(DocTable,{columns:[{title:_jsx(Tooltip,{children:`Cached Input`})}],rows:[[`kimi-k3.1-pro`,`$2.50`]]})'
+            (old / 'kimi.txt').write_text(f'<script>{table_v1},`Old timeout note`</script>', encoding='utf-8')
+            (current / 'kimi.txt').write_text(f'<script>{table_v1},`New 900s timeout note`</script>', encoding='utf-8')
+            command = [sys.executable, '-X', 'utf8', str(Path(__file__).with_name('inspect_sources.py')),
+                       str(current), '--previous', str(old)]
+            prose_only = subprocess.run(command, capture_output=True, encoding='utf-8', check=True)
+            self.assertIn('Embedded DocTable sections unchanged: True', prose_only.stdout)
+            (current / 'kimi.txt').write_text(f'<script>{table_v2},`New 900s timeout note`</script>', encoding='utf-8')
+            price_changed = subprocess.run(command, capture_output=True, encoding='utf-8', check=True)
+            self.assertIn('Embedded DocTable sections unchanged: False', price_changed.stdout)
+            self.assertEqual(extract_kimi_doctables(f'<script>{table_v1}</script>'), [table_v1])
 
 
 if __name__ == '__main__':

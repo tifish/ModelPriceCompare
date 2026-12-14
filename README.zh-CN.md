@@ -2,7 +2,7 @@
 
 [English](README.md) | [中文](README.zh-CN.md) | 交互式网页（可排序、按提供方筛选）：[tifish.github.io/ModelPriceCompare](https://tifish.github.io/ModelPriceCompare/)
 
-生成日期：2026-12-14
+生成日期：2026-12-15
 
 所有价格统一为人民币约价 / 1M tokens。主表统一采用海外 API 美元价格，按 `1 USD = 6.6701 CNY` 近似换算。倍率按每个价格类别分别计算，以该类别中最便宜的模型作为 `1.00x`：Xiaomi MiMo-V2.6-Flash 为缓存命中和输出基准（美元 0.0028 和 0.28），GPT-6 Luna（短上下文）与 Claude Haiku 5.5（短上下文）并列输入基准（美元 0.10）。
 
@@ -68,6 +68,8 @@
 | Xiaomi MiMo | Xiaomi MiMo-V2.6-Flash | 1.00x | ¥0.02 | 1.40x | ¥0.93 | 1.00x | ¥1.87 | Overseas real-time API |
 
 ## 重要说明
+
+- 2026-12-15 复核了全部八家厂商。价格表仍覆盖 40 款模型、58 条计费记录，未发现符合收录条件的新模型、已收录模型弃用或缓存命中、输入和输出 token 单价变化。DeepSeek 将 `DeepSeek V4.1 Flash`（`deepseek-flash`）的底层服务快照由 `DeepSeek-V4.1-Flash-1017` 更新为 `DeepSeek-V4.1-Flash-1214`，峰谷单价不变，已同步更新 CSV 及常设说明中的快照版本。已核对 OpenAI Standard 长短上下文表、模型目录与弃用日程（仅新增章节锚点、调整已排除音频转写表排版及导航／评测说明措辞；纯图像模型 `GPT-Image-2.6 Sunburst`/`GPT-Image-2.6 Flare` 及官方目录中无独立条目的 Healthcare/Legal 配置继续排除）、Claude 全球价格与目录（仅 HTML 属性与构建哈希变化，全部表格文本未变）、Z.AI 最新系列价格（`GLM-5.4`）、Gemini 4 Standard 价格、目录与弃用日程（`Gemini Transcribe 1`、`Gemini Transcribe Live 1`、`Gemini Nano Banana 3`、已弃用的 `Gemini 4 Argon`、`Gemini 4 Live`、`Gemini 4 Live Translate` 与 `Gemini Decision 1` 继续排除，2027-01-12 缓存写入计费预告不影响当前单价）、Kimi 内嵌 DocTable 各列与数据行及模型目录（仅在正文补充非流式请求 900 秒超时说明，价格表未变）、小米 MiMo 海外实时价格，以及 xAI 全球上下文分层与目录。最新系列范围与排除项均无变化。美元兑人民币参考汇率仍为 6.6701（美联储 H.10 于 2026-12-07 发布，观测日期为 2026-12-04）。17 个官方来源中有 16 个首次抓取成功；`zai-glm54`（`https://docs.z.ai/guides/llm/glm-5.4`）首次抓取出现读取超时，经有界重试在第 2 次成功。此外本地临时差异检查脚本在核对 HTML 表格文本与 Kimi DocTable 变动时曾因导入不存在函数名触发 `ImportError`；已在 `scripts/inspect_sources.py` 中固化并导出 `extract_html_tables`、`extract_html_table_texts` 与 `extract_kimi_doctables`，使检查阶段直接区分表格文本变动并精确提取 DocTable，同时补充回归测试与流程文档。因发生过已恢复的抓取超时与本地脚本错误，本次不自动 settle。
 
 - 2026-12-14 复核了全部八家厂商。价格表仍覆盖 40 款模型、58 条计费记录，未发现符合收录条件的新模型、已收录模型弃用或缓存命中、输入和输出 token 单价变化。已核对 OpenAI Standard 长短上下文表、模型目录与弃用日程（仅在已排除的 GPT-Live 下新增语音成本估算链接；纯图像模型 `GPT-Image-2.6 Sunburst`/`GPT-Image-2.6 Flare` 及官方目录中无独立条目的 Healthcare/Legal 配置继续排除）、Claude 全球价格与目录、DeepSeek 峰谷价格、Z.AI 最新系列价格（`GLM-5.4`）、Gemini 4 Standard 价格、目录与弃用日程（`Gemini Transcribe 1`、`Gemini Transcribe Live 1`、`Gemini Nano Banana 3`、已弃用的 `Gemini 4 Argon`、`Gemini 4 Live`、`Gemini 4 Live Translate` 与 `Gemini Decision 1` 继续排除，2027-01-12 缓存写入计费预告不影响当前单价）、Kimi 内嵌 DocTable 各列与数据行及模型目录、小米 MiMo 海外实时价格，以及 xAI 全球上下文分层与目录。最新系列范围与排除项均无变化。美元兑人民币参考汇率仍为 6.6701（美联储 H.10 于 2026-12-07 发布，观测日期为 2026-12-04）。全部 17 个官方来源均首次抓取成功。推送后校验 GitHub Pages 时，因 `pages build and deployment` 耗时约 3 分钟、超出默认 12×10 秒轮询窗口（约 2 分钟）导致首次检查在 `in_progress` 状态超时，复查确认该次部署成功；已将 `scripts/check_pages.py` 默认有界轮询预算放宽至 24×10 秒（约 4 分钟），并补充回归测试与流程文档。因发生过已恢复的校验超时错误，本次不自动 settle。
 
@@ -228,7 +230,7 @@
 - 于 2026-09-23 复核官方来源：新增 GPT-6 Sol、GPT-6 Luna、Claude Opus 5.5 和 Xiaomi MiMo-V2.6-Flash/Pro/Pro-UltraSpeed，当时共 44 个模型、55 条价格记录，随后另行加入 xAI。原有 47 行美元单价未变。输入倍率按 GPT-6 Luna 短上下文输入价 USD 0.10 重新计算，人民币约价按 `1 USD = 6.6975 CNY` 更新。Kimi 模型专属链接均跳转至不含价格表的总览页，GLM-5-Turbo 未出现在当前 Z.AI 价格表中；这五行保留旧值并标为 `unverified`（待核验）。
 - 已排除的发现项：OpenAI chat-latest 与 Daybreak 别名、低于 OpenAI 版本下限的 gpt-5.3-codex、缺少缓存价格的 OpenAI gpt-5.4-pro 和 gpt-5.5-pro、专用网络安全模型 gpt-5.6-cyber 和专用生命科学模型 gpt-rosalind-research/discovery、OpenAI 图像/音频/视频/转录/deep research/工具行、已废弃或退役 Claude 行、没有单独价格表行的邀请制 Claude Mythos Preview、已退役的 DeepSeek V4 Flash Vision Exp 别名、Z.AI 免费或缺少缓存命中价格的文本行、Z.AI 视觉/图像/音频/视频/工具/agent 行、缺少可比缓存命中文本价格的 Gemini Omni Flash 与 Gemini Omni Flash Preview、低于 Gemini 版本下限的 Gemini 3 Flash Preview、专用具身推理模型 Gemini Robotics ER 2 Preview 与 Streaming Preview、Gemini Embedding 2、Gemini live/audio/TTS/图像生成模型、缺少缓存命中价格的 Kimi Moonshot V1 行、Kimi 促销和代金券、已退役的小米 MiMo V2 旧模型名，以及仅图像/音频/视频/工具计费项。
 - 汇率采用近似值 `1 USD = 6.6701 CNY`。该汇率取自 Federal Reserve H.10 current release 中 `2026-12-04` 的 CHINA, P.R. YUAN 数据，发布时间为 `2026-12-07`；实际账单以服务商结算币种和付款时汇率为准。
-- DeepSeek V4.1 Flash 使用官方 ID `deepseek-flash`。低谷缓存命中/输入/输出为 USD `0.003/0.15/0.60`，高峰为 `0.006/0.30/1.20` / 1M tokens。当前由快照 `DeepSeek-V4.1-Flash-1017` 提供服务。旧 `deepseek-v4-flash` 和 `deepseek-v4-flash-vision-exp` 已退役，其别名请求由 V4.1 Flash 服务并按新价计费。V4 Pro 按最新系列规则排除。官方当前高峰时段为周一至周五 UTC `01:00-04:00`、`06:00-10:00`，中国公共假日除外；其余时间、周末及中国公共假日全天均按低谷价计费。
+- DeepSeek V4.1 Flash 使用官方 ID `deepseek-flash`。低谷缓存命中/输入/输出为 USD `0.003/0.15/0.60`，高峰为 `0.006/0.30/1.20` / 1M tokens。当前由快照 `DeepSeek-V4.1-Flash-1214` 提供服务。旧 `deepseek-v4-flash` 和 `deepseek-v4-flash-vision-exp` 已退役，其别名请求由 V4.1 Flash 服务并按新价计费。V4 Pro 按最新系列规则排除。官方当前高峰时段为周一至周五 UTC `01:00-04:00`、`06:00-10:00`，中国公共假日除外；其余时间、周末及中国公共假日全天均按低谷价计费。
 - Xiaomi MiMo-V2.6-Flash、MiMo-V2.6-Pro 和 MiMo-V2.6-Pro-UltraSpeed 使用官方海外实时 API 价格。MiMo-V2.5 和 MiMo-V2.5-Pro 已于北京时间 `2026-10-21 10:00` 正式下线并从本表移除。国内价格已写入 CSV 备注；缓存写入当前限时免费，Batch 和联网搜索费用未纳入。小米价格页更新时间为 `2026-11-18`。
 - Kimi K3.1 Pro 和 Pro Highspeed 价格已于 2026-10-24 通过官方价格总览核实，均支持自动缓存和 `1,048,576` tokens 上下文。5 分钟/1 小时 TTL 缓存写入费用分别为 Pro USD `2/4`、Highspeed USD `4/8` / 1M tokens，不计入主表，促销和代金券亦排除。API 访问需要成功充值（最低 USD 1）。K3 和 K2.x 按最新系列规则排除。
 - Gemini 4 Carbon（`gemini-4-carbon`）自 `2026-12-01` 起执行官方付费 Standard 价格：缓存命中/输入/输出为每 1M tokens USD `0.20/4/20`（此前截至 `2026-11-30` 的首发优惠价为 USD `0.10/2/10`），且仅支持隐式缓存，因此不涉及显式缓存存储费用。Gemini 4 Argon（`gemini-4-argon`）已被官方标记为已弃用（自 `2026-12-15` 起 API 请求将自动路由至 `gemini-4-carbon`），已按已废弃模型排除规则移除。

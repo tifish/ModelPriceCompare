@@ -8,6 +8,7 @@ Embedded pricing data still needs separate inspection in the original source.
 
 import argparse
 import difflib
+import html
 import io
 import os
 import re
@@ -55,6 +56,39 @@ def readable(text):
     parser = SourceText()
     parser.feed(text)
     return '\n'.join(parser.parts), parser.links
+
+
+def extract_html_tables(raw):
+    return re.findall(r'<table\b.*?</table>', raw, re.S)
+
+
+def extract_html_table_texts(raw):
+    return [
+        re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', table))).strip()
+        for table in extract_html_tables(raw)
+    ]
+
+
+def extract_kimi_doctables(raw):
+    calls = []
+    for match in re.finditer(r'_jsx\(DocTable,\{', raw):
+        start = match.start()
+        depth = 0
+        end = None
+        for index in range(start + 4, len(raw)):
+            char = raw[index]
+            if char == '(':
+                depth += 1
+            elif char == ')':
+                depth -= 1
+                if depth == 0:
+                    end = index + 1
+                    break
+        if end is not None:
+            calls.append(raw[start:end])
+    if calls:
+        return calls
+    return [raw[max(0, m.start() - 50):m.start() + 6500] for m in re.finditer('DocTable', raw)]
 
 
 def _stdout_file_stat():
@@ -158,13 +192,16 @@ def main():
         if previous and previous.exists():
             old_raw = previous.read_text(encoding='utf-8')
             emit('Full source unchanged:', old_raw == raw)
-            old_tables = re.findall(r'<table\b.*?</table>', old_raw, re.S)
-            tables = re.findall(r'<table\b.*?</table>', raw, re.S)
+            old_tables = extract_html_tables(old_raw)
+            tables = extract_html_tables(raw)
             if old_tables or tables:
-                emit('HTML tables unchanged:', old_tables == tables)
-            if 'DocTable' in raw:
-                chunks = lambda s: [s[max(0, m.start()-50):m.start()+6500] for m in re.finditer('DocTable', s)]
-                emit('Embedded DocTable sections unchanged:', chunks(old_raw) == chunks(raw))
+                tables_unchanged = old_tables == tables
+                emit('HTML tables unchanged:', tables_unchanged)
+                if not tables_unchanged:
+                    emit('HTML table text unchanged:', extract_html_table_texts(old_raw) == extract_html_table_texts(raw))
+            if 'DocTable' in raw or 'DocTable' in old_raw:
+                emit('Embedded DocTable sections unchanged:',
+                     extract_kimi_doctables(old_raw) == extract_kimi_doctables(raw))
             old, _ = readable(old_raw)
             emit(''.join(difflib.unified_diff(old.splitlines(True), text.splitlines(True), n=2)))
         elif previous:
