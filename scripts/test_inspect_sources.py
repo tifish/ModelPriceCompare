@@ -8,6 +8,7 @@ from inspect_sources import (
     extract_html_table_texts,
     extract_html_tables,
     extract_kimi_doctables,
+    is_empty_spa_shell,
     readable,
 )
 
@@ -170,6 +171,20 @@ class SourceInspectionTests(unittest.TestCase):
             price_changed = subprocess.run(command, capture_output=True, encoding='utf-8', check=True)
             self.assertIn('Embedded DocTable sections unchanged: False', price_changed.stdout)
             self.assertEqual(extract_kimi_doctables(f'<script>{table_v1}</script>'), [table_v1])
+
+    def test_empty_spa_shell_warning_detects_root_only_html(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            shell = '<!doctype html><html><head><title>App</title></head><body><div id="root"></div><script src="/a.js"></script></body></html>'
+            ssr = '<!doctype html><html><body><div id="root"></div><table><tr><td>$1</td></tr></table></body></html>'
+            md = '# Pricing\n\n$1 per 1M tokens'
+            self.assertTrue(is_empty_spa_shell(shell, readable(shell)[0]))
+            self.assertFalse(is_empty_spa_shell(ssr, readable(ssr)[0]))
+            self.assertFalse(is_empty_spa_shell(md, readable(md)[0]))
+            (root / 'mimo.txt').write_text(shell, encoding='utf-8')
+            command = [sys.executable, '-X', 'utf8', str(Path(__file__).with_name('inspect_sources.py')), str(root)]
+            result = subprocess.run(command, capture_output=True, encoding='utf-8', check=True)
+            self.assertIn('WARNING: Possible empty client-side SPA shell', result.stdout)
 
 
 if __name__ == '__main__':

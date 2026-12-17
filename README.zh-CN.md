@@ -2,7 +2,7 @@
 
 [English](README.md) | [中文](README.zh-CN.md) | 交互式网页（可排序、按提供方筛选）：[tifish.github.io/ModelPriceCompare](https://tifish.github.io/ModelPriceCompare/)
 
-生成日期：2026-12-17
+生成日期：2026-12-18
 
 所有价格统一为人民币约价 / 1M tokens。主表统一采用海外 API 美元价格，按 `1 USD = 6.6808 CNY` 近似换算。倍率按每个价格类别分别计算，以该类别中最便宜的模型作为 `1.00x`：Xiaomi MiMo-V2.6-Flash 为缓存命中和输出基准（美元 0.0028 和 0.28），GPT-6 Luna（短上下文）与 Claude Haiku 5.5（短上下文）并列输入基准（美元 0.10）。
 
@@ -68,6 +68,8 @@
 | Xiaomi MiMo | Xiaomi MiMo-V2.6-Flash | 1.00x | ¥0.02 | 1.40x | ¥0.94 | 1.00x | ¥1.87 | Overseas real-time API |
 
 ## 重要说明
+
+- 2026-12-18 复核了全部八家厂商。价格表仍覆盖 40 款模型、58 条计费记录，未发现符合收录条件的新模型、已收录模型弃用或缓存命中、输入和输出 token 单价变化。已核对 OpenAI Standard 长短上下文表、模型目录与弃用日程（价格页仅明确 272K 短上下文阈值包含缓存输入且超出后全部输入与输出均适用长上下文费率，弃用页将 2026-12-15 下线的自助微调 API 与面板移至已关闭表，目录未变；纯图像模型 `GPT-Image-2.6 Sunburst`/`GPT-Image-2.6 Flare` 及官方目录中无独立条目的 Healthcare/Legal 配置继续排除）、Claude 全球价格与目录（仅文档站导航与布局改版，全部表格文本未变）、DeepSeek 峰谷价格（`DeepSeek-V4.1-Flash-1214`）、Z.AI 最新系列价格（`GLM-5.4`）、Gemini 4 Standard 价格、目录与弃用日程（新发布的实时对话音视频 Live API 模型 `Gemini Live 1`（`gemini-live-1`，仅支持 Live Interactions API／`BidiGenerateContent`，不属于 Gemini 4 系列）与 `Gemini Live Duplex 1`（`gemini-live-duplex-1`，`v1beta`，按会话时长每秒计费另加 thinking tokens），与 `Gemini Decision 2`、`Gemini Decision 1`、`Gemini Transcribe 1`、`Gemini Transcribe Live 1`、`Gemini Nano Banana 3`、`Gemini 4 Live`、`Gemini 4 Live Translate` 一同排除；2027-01-12 缓存写入计费预告不影响当前单价）、Kimi 内嵌 DocTable 各列与数据行及模型目录、小米 MiMo 海外实时价格，以及 xAI 全球上下文分层与目录（文档重定向至 `docs.grok.com`，全球端点 Base URL 由 `api.x.ai/v1` 更新为 `api.grok.com/v1`，页面更新日期改为 2026-12-16，单价未变）。最新系列范围与排除项均无变化。美元兑人民币参考汇率仍为 6.6808（美联储 H.10 于 2026-12-14 发布，观测日期为 2026-12-11）。17 个官方来源中有 16 个首次抓取即取得完整内容；小米 MiMo 经旧入口 `platform.xiaomimimo.com/docs/en-US/price/pay-as-you-go` 抓取时重定向至 `mimo.mi.com/platform/docs/en-US/price/pay-as-you-go`，仅返回客户端 SPA 空壳（8,979 字节，无价格表），改用直连入口 `https://mimo.mi.com/docs/en-US/price/pay-as-you-go` 单源复抓一次成功（123,275 字节，与 2026-12-17 快照一致）。已将小米 MiMo 规范入口更新固化至 `skills/model-price-compare/references/official-sources.md` 与 `reliable-updates.md`，并在 `scripts/inspect_sources.py` 中新增 `is_empty_spa_shell` 空壳告警与回归测试。因发生过已恢复的 SPA 空壳抓取问题，本次不自动 settle。
 
 - 2026-12-17 复核了全部八家厂商。价格表仍覆盖 40 款模型、58 条计费记录，未发现符合收录条件的新模型、已收录模型弃用或缓存命中、输入和输出 token 单价变化。已核对 OpenAI Standard 长短上下文表、模型目录与弃用日程（价格与目录未变，弃用页仅新增侧边栏项；纯图像模型 `GPT-Image-2.6 Sunburst`/`GPT-Image-2.6 Flare` 及官方目录中无独立条目的 Healthcare/Legal 配置继续排除）、Claude 全球价格与目录（全部表格文本未变）、DeepSeek 峰谷价格（`DeepSeek-V4.1-Flash-1214`）、Z.AI 最新系列价格（`GLM-5.4`）、Gemini 4 Standard 价格、目录与弃用日程（新发布的 Decisions API 模型 `Gemini Decision 2`（`gemini-decision-2`）无输出与缓存命中 token 定价，与 `Gemini Decision 1`、`Gemini Transcribe 1`、`Gemini Transcribe Live 1`、`Gemini Nano Banana 3`、已弃用的 `Gemini 4 Argon`、`Gemini 4 Live`、`Gemini 4 Live Translate` 一同排除；已排除的 `Gemini 4 Argon` 在 2026-12-15 停用后已从价格与活跃模型表移除，且邀请制 Contributor 档位表格更新不影响 Standard 单价；2027-01-12 缓存写入计费预告不影响当前单价）、Kimi 内嵌 DocTable 各列与数据行及模型目录、小米 MiMo 海外实时价格，以及 xAI 全球上下文分层与目录。最新系列范围与排除项均无变化。美元兑人民币参考汇率仍为 6.6808（美联储 H.10 于 2026-12-14 发布，观测日期为 2026-12-11）。全部 17 个官方来源均首次抓取成功。
 

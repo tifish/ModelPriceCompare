@@ -58,6 +58,17 @@ def readable(text):
     return '\n'.join(parser.parts), parser.links
 
 
+def is_empty_spa_shell(raw, text):
+    lower = raw.lower()
+    if '<html' not in lower and '<!doctype' not in lower:
+        return False
+    if '<table' in lower or 'doctable' in lower:
+        return False
+    if len(text.strip()) >= 100:
+        return False
+    return bool(re.search(r'<div\s+id=["\'](?:root|app|__next)["\']\s*>\s*</div>', lower))
+
+
 def extract_html_tables(raw):
     return re.findall(r'<table\b.*?</table>', raw, re.S)
 
@@ -188,6 +199,8 @@ def main():
         text, links = readable(raw)
         path.with_suffix('.clean').write_text(text, encoding='utf-8')
         emit('\nSOURCE', path.stem)
+        if is_empty_spa_shell(raw, text):
+            emit('WARNING: Possible empty client-side SPA shell (verify canonical SSR URL)')
         previous = args.previous / (names.get(path.stem, path.stem) + '.txt') if args.previous else None
         if previous and previous.exists():
             old_raw = previous.read_text(encoding='utf-8')
