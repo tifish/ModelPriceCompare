@@ -179,12 +179,43 @@ class SourceInspectionTests(unittest.TestCase):
             ssr = '<!doctype html><html><body><div id="root"></div><table><tr><td>$1</td></tr></table></body></html>'
             md = '# Pricing\n\n$1 per 1M tokens'
             self.assertTrue(is_empty_spa_shell(shell, readable(shell)[0]))
+            self.assertTrue(is_empty_spa_shell(shell))
             self.assertFalse(is_empty_spa_shell(ssr, readable(ssr)[0]))
+            self.assertFalse(is_empty_spa_shell(ssr))
             self.assertFalse(is_empty_spa_shell(md, readable(md)[0]))
+            self.assertFalse(is_empty_spa_shell(md))
             (root / 'mimo.txt').write_text(shell, encoding='utf-8')
             command = [sys.executable, '-X', 'utf8', str(Path(__file__).with_name('inspect_sources.py')), str(root)]
             result = subprocess.run(command, capture_output=True, encoding='utf-8', check=True)
             self.assertIn('WARNING: Possible empty client-side SPA shell', result.stdout)
+
+    def test_previous_comparison_reports_readable_text_unchanged_explicitly(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            current, old = root / 'current', root / 'old'
+            current.mkdir()
+            old.mkdir()
+            (old / 'gemini.txt').write_text(
+                '<!doctype html><html><script nonce="aaa"></script><pre># Pricing\n$1.50</pre></html>',
+                encoding='utf-8',
+            )
+            (current / 'gemini.txt').write_text(
+                '<!doctype html><html><script nonce="bbb"></script><pre># Pricing\n$1.50</pre></html>',
+                encoding='utf-8',
+            )
+            command = [sys.executable, '-X', 'utf8', str(Path(__file__).with_name('inspect_sources.py')),
+                       str(current), '--previous', str(old)]
+            same = subprocess.run(command, capture_output=True, encoding='utf-8', check=True)
+            self.assertIn('Full source unchanged: False', same.stdout)
+            self.assertIn('Readable text unchanged: True', same.stdout)
+            (current / 'gemini.txt').write_text(
+                '<!doctype html><html><script nonce="bbb"></script><pre># Pricing\n$2.00</pre></html>',
+                encoding='utf-8',
+            )
+            changed = subprocess.run(command, capture_output=True, encoding='utf-8', check=True)
+            self.assertIn('Readable text unchanged: False', changed.stdout)
+            self.assertIn('-$1.50', changed.stdout)
+            self.assertIn('+$2.00', changed.stdout)
 
 
 if __name__ == '__main__':

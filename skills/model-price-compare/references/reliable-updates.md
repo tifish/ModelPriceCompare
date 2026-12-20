@@ -26,7 +26,7 @@
 
 ## 报告更新与验证
 
-历史快照文件名可能不同（例如 `anthropic`/`claude`、`catalog`/`openai-models`、`fed`/`fx`）。查找并列出上一目录的文件时，优先运行 `python -X utf8 scripts/inspect_sources.py [CURRENT_DIR] --list-previous "$env:TEMP"`，不要在 PowerShell 中手写 `Where-Object { Test-Path ... -or ... }` 过滤目录；随后用 `inspect_sources.py --previous DIR --previous-name CURRENT=OLD` 显式映射。工具会报告缺失快照，不能将未比较的来源称为无变化。直接读取历史文件前先确认其存在。工具同时比较原始全文、HTML 表格（原始标记变化时继续核对去标签后的 `HTML table text unchanged`）和按括号边界精确提取的 Kimi `DocTable` 片段（导出 `extract_html_tables`、`extract_html_table_texts`、`extract_kimi_doctables` 供复用），避免可读文本漏掉内嵌价格或被无关属性与后续正文误报。
+历史快照文件名可能不同（例如 `anthropic`/`claude`、`catalog`/`openai-models`、`fed`/`fx`）。查找并列出上一目录的文件时，优先运行 `python -X utf8 scripts/inspect_sources.py [CURRENT_DIR] --list-previous "$env:TEMP"`，不要在 PowerShell 中手写 `Where-Object { Test-Path ... -or ... }` 过滤目录；随后用 `inspect_sources.py --previous DIR --previous-name CURRENT=OLD` 显式映射。工具会报告缺失快照，不能将未比较的来源称为无变化。直接读取历史文件前先确认其存在。工具同时比较原始全文、可读文本（显式输出 `Readable text unchanged:` 并在变化时输出 unified diff）、HTML 表格（原始标记变化时继续核对去标签后的 `HTML table text unchanged`）和按括号边界精确提取的 Kimi `DocTable` 片段（导出 `extract_html_tables`、`extract_html_table_texts`、`extract_kimi_doctables` 及支持单参 `is_empty_spa_shell(raw, text=None)` 供复用），避免可读文本漏掉内嵌价格或被无关属性、nonce 与后续正文误报。
 
 抓取后可运行 `python -X utf8 scripts/inspect_sources.py OUTPUT_DIR --previous PREVIOUS_DIR --output SUMMARY_PATH`（无需保存摘要时可省略 `--output`），生成可读 `.clean` 文本、来源差异和模型详情链接。需要保存检查摘要时始终使用 `--output PATH` 直接写入 UTF-8，不要用 Windows PowerShell 5.1 的 `>` 重定向到 `OUTPUT_DIR` 内的 `.txt` 文件（PowerShell `>` 默认写入 UTF-16LE BOM，会被 `*.txt` 扫描并导致解码失败）。此前即使是 `python -c` 中的正则引号也曾触发 PowerShell 解析错误；HTML、正则和差异解析统一使用脚本文件，不再把复杂解析嵌入 shell 参数。脚本跳过 script/style 和超长 hydration 文本，不执行网页代码；它只辅助检查，不能替代对原始内嵌价格表（如 Kimi DocTable）的核验，也不能把忽略的内容视为无变化。
 

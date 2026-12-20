@@ -58,12 +58,14 @@ def readable(text):
     return '\n'.join(parser.parts), parser.links
 
 
-def is_empty_spa_shell(raw, text):
+def is_empty_spa_shell(raw, text=None):
     lower = raw.lower()
     if '<html' not in lower and '<!doctype' not in lower:
         return False
     if '<table' in lower or 'doctable' in lower:
         return False
+    if text is None:
+        text, _ = readable(raw)
     if len(text.strip()) >= 100:
         return False
     return bool(re.search(r'<div\s+id=["\'](?:root|app|__next)["\']\s*>\s*</div>', lower))
@@ -216,7 +218,10 @@ def main():
                 emit('Embedded DocTable sections unchanged:',
                      extract_kimi_doctables(old_raw) == extract_kimi_doctables(raw))
             old, _ = readable(old_raw)
-            emit(''.join(difflib.unified_diff(old.splitlines(True), text.splitlines(True), n=2)))
+            readable_unchanged = old == text
+            emit('Readable text unchanged:', readable_unchanged)
+            if not readable_unchanged:
+                emit(''.join(difflib.unified_diff(old.splitlines(True), text.splitlines(True), n=2)))
         elif previous:
             emit('NO PREVIOUS SNAPSHOT:', previous, '(not verified unchanged)')
         for link in sorted(links):
