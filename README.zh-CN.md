@@ -2,7 +2,7 @@
 
 [English](README.md) | [中文](README.zh-CN.md) | 交互式网页（可排序、按提供方筛选）：[tifish.github.io/ModelPriceCompare](https://tifish.github.io/ModelPriceCompare/)
 
-生成日期：2026-12-23
+生成日期：2026-12-24
 
 所有价格统一为人民币约价 / 1M tokens。主表统一采用海外 API 美元价格，按 `1 USD = 6.7030 CNY` 近似换算。倍率按每个价格类别分别计算，以该类别中最便宜的模型作为 `1.00x`：Xiaomi MiMo-V2.6-Flash 为缓存命中和输出基准（美元 0.0028 和 0.28），GPT-6 Luna（短上下文）与 Claude Haiku 5.5（短上下文）并列输入基准（美元 0.10）。
 
@@ -71,6 +71,8 @@
 | Xiaomi MiMo | Xiaomi MiMo-V2.6-Flash | 1.00x | ¥0.02 | 1.40x | ¥0.94 | 1.00x | ¥1.88 | Overseas real-time API |
 
 ## 重要说明
+
+- 2026-12-24 复核了全部八家厂商。价格表仍覆盖 43 款模型、61 条计费记录，未发现符合收录条件的新模型、已收录模型弃用或缓存命中、输入和输出 token 单价变化。已核对 OpenAI Standard 长短上下文表、模型目录与弃用日程（价格与目录未变，弃用表格未变仅新增侧边栏项；专用网络安全模型 `gpt-6.2-cyber`/`gpt-6-cyber`/`gpt-5.6-cyber`、按会话时长计费的 `GPT-Live-1.2`、纯图像模型 `GPT-Image-2.6 Sunburst`/`Flare` 及官方目录中无独立条目的 Healthcare/Legal 配置继续排除）、Claude 全球价格与目录（全部表格文本未变，仅模型总览侧边栏结构化输出导航调整）、DeepSeek 峰谷价格（`DeepSeek-V4.1-Flash-1214`）、Z.AI 最新系列价格（`GLM-5.4`）、Google Gemini 4 Standard 价格、目录与弃用日程（`Gemini Live 1`、`Gemini Live Duplex 1`、`Gemini Decision 2`、`Gemini Decision 1`、`Gemini Transcribe 1`、`Gemini Transcribe Live 1`、`Gemini Nano Banana 3`、`Gemini 4 Live`、`Gemini 4 Live Translate` 继续排除；2027-01-12 缓存写入计费预告不影响当前单价）、Moonshot AI / Kimi 内嵌 DocTable 各列与数据行、模型目录及 `kimi-k3-2-flash` 指南页（`Kimi K3.2 Flash` 仍明确标注尚未在 Kimi API 平台开放、需联系销售获取访问权限，且未列入可用 Model List，继续暂予排除；`Kimi K3.1 Pro` 与 `Kimi K3.1 Pro Highspeed` 仍为当前最新可用 Kimi API 系列且单价未变）、小米 MiMo 海外实时价格，以及 xAI 全球上下文分层与目录。最新系列范围与排除项均无变化。美元兑人民币参考汇率仍为 6.7030（美联储 H.10 于 2026-12-21 发布，观测日期为 2026-12-18）。全部 18 个官方来源（17 个常规来源及 `kimi-k3-2-flash` 指南页）均首次抓取成功。
 
 - 2026-12-23 复核了全部八家厂商。新增 Anthropic Claude Opus 5.6（`claude-opus-5-6`）与 Claude Sonnet 5.6（`claude-sonnet-5-6`），均于 2026-12-21 发布为当前最新正式版模型，经官方 Claude 价格页、模型总览及模型详情页确认：Standard Claude API 全球路由缓存命中／输入／输出单价分别为 Opus 5.6 USD 0.20/4/20 / 1M tokens（缓存读取 0.05x；5 分钟／1 小时缓存写入 USD 5/8 及 Google Cloud Fast mode USD 8/40 排除）与 Sonnet 5.6 USD 0.10/2/10 / 1M tokens（缓存读取 0.05x；5 分钟／1 小时缓存写入 USD 2.50/4 排除），均支持 1M 上下文、128K 最大输出与常开自适应思考（Batch 与 US-only inference 加价排除）。既有 `Claude Opus 5.5` 与 `Claude Sonnet 5.5` 移至 Additional models，仍保持活跃未弃用且单价不变。价格表更新为覆盖 43 款模型、61 条计费记录，各列倍率基准不变。其余厂商与模型均无其他符合收录条件的新模型、已收录模型弃用或缓存命中、输入和输出 token 单价变化：OpenAI 在 Cyber — Trusted Access: Daybreak 下新增的专用网络安全模型 `GPT-6.2 Cyber`（`gpt-6.2-cyber`）与 `gpt-6-cyber`、`gpt-5.6-cyber`、`GPT-Live-1.2`、纯图像模型 `GPT-Image-2.6 Sunburst`/`Flare` 及官方目录中无独立条目的 Healthcare/Legal 配置一同排除，弃用表格未变；DeepSeek（`DeepSeek-V4.1-Flash-1214` 峰谷单价未变）；Z.AI（`GLM-5.4` 最新系列价格未变）；Google Gemini 4（Standard 价格、目录与弃用日程未变，已排除模型及 2027-01-12 缓存写入计费预告未变）；Moonshot AI / Kimi（内嵌 DocTable 新增的 `Kimi K3.2 Flash`（`kimi-k3.2-flash`，标价缓存命中／输入／输出 USD 0.006/0.30/1.20 / 1M tokens、5 分钟／1 小时缓存写入 USD 0.30/0.60）在价格页与指南页均明确标注尚未在 Kimi API 平台开放、需联系销售获取访问权限，且未列入当前可用 Model List，暂予排除直至平台 API 开放；`Kimi K3.1 Pro` 与 `Kimi K3.1 Pro Highspeed` 仍为当前最新可用 Kimi API 系列且单价未变）；小米 MiMo（海外实时价格未变）；xAI（全球上下文分层与目录未变）。美元兑人民币参考汇率更新为 6.7030（美联储 H.10 于 2026-12-21 发布，观测日期为 2026-12-18），并重算人民币约价。全部 20 个官方来源（17 个常规来源及 `claude-opus-5-6`、`claude-sonnet-5-6`、`kimi-k3-2-flash` 详情页）均首次抓取成功。因存在新增模型，本次不自动 settle。
 
