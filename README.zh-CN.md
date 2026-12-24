@@ -2,7 +2,7 @@
 
 [English](README.md) | [中文](README.zh-CN.md) | 交互式网页（可排序、按提供方筛选）：[tifish.github.io/ModelPriceCompare](https://tifish.github.io/ModelPriceCompare/)
 
-生成日期：2026-12-24
+生成日期：2026-12-25
 
 所有价格统一为人民币约价 / 1M tokens。主表统一采用海外 API 美元价格，按 `1 USD = 6.7030 CNY` 近似换算。倍率按每个价格类别分别计算，以该类别中最便宜的模型作为 `1.00x`：Xiaomi MiMo-V2.6-Flash 为缓存命中和输出基准（美元 0.0028 和 0.28），GPT-6 Luna（短上下文）与 Claude Haiku 5.5（短上下文）并列输入基准（美元 0.10）。
 
@@ -71,6 +71,8 @@
 | Xiaomi MiMo | Xiaomi MiMo-V2.6-Flash | 1.00x | ¥0.02 | 1.40x | ¥0.94 | 1.00x | ¥1.88 | Overseas real-time API |
 
 ## 重要说明
+
+- 2026-12-25 复核了全部八家厂商。价格表仍覆盖 43 款模型、61 条计费记录，未发现符合收录条件的新模型、已收录模型弃用或缓存命中、输入和输出 token 单价变化。已核对 OpenAI Standard 长短上下文表、模型目录与弃用日程（价格、目录与弃用表格均未变；专用网络安全模型 `gpt-6.2-cyber`/`gpt-6-cyber`/`gpt-5.6-cyber`、按会话时长计费的 `GPT-Live-1.2`、纯图像模型 `GPT-Image-2.6 Sunburst`/`Flare` 及官方目录中无独立条目的 Healthcare/Legal 配置继续排除）、Claude 全球价格与目录（全部表格文本未变，仅模型总览末尾新增 `Log in` 文本）、DeepSeek 峰谷价格（`DeepSeek-V4.1-Flash-1214`）、Z.AI 最新系列价格（`GLM-5.4`）、Google Gemini 4 Standard 价格、目录与弃用日程（`Gemini Live 1`、`Gemini Live Duplex 1`、`Gemini Decision 2`、`Gemini Decision 1`、`Gemini Transcribe 1`、`Gemini Transcribe Live 1`、`Gemini Nano Banana 3`、`Gemini 4 Live`、`Gemini 4 Live Translate` 继续排除；2027-01-12 缓存写入计费预告不影响当前单价）、Moonshot AI / Kimi 内嵌 DocTable 各列与数据行、模型目录及 `kimi-k3-2-flash` 指南页（`Kimi K3.2 Flash` 仍明确标注尚未在 Kimi API 平台开放、需联系销售获取访问权限，且未列入可用 Model List，继续暂予排除；`Kimi K3.1 Pro` 与 `Kimi K3.1 Pro Highspeed` 仍为当前最新可用 Kimi API 系列且单价未变）、小米 MiMo 海外实时价格，以及 xAI 全球上下文分层与目录。最新系列范围与排除项均无变化。美元兑人民币参考汇率仍为 6.7030（美联储 H.10 于 2026-12-21 发布，观测日期为 2026-12-18）。全部 18 个官方来源（17 个常规来源及 `kimi-k3-2-flash` 指南页）均首次抓取成功。
 
 - 2026-12-24 复核了全部八家厂商。价格表仍覆盖 43 款模型、61 条计费记录，未发现符合收录条件的新模型、已收录模型弃用或缓存命中、输入和输出 token 单价变化。已核对 OpenAI Standard 长短上下文表、模型目录与弃用日程（价格与目录未变，弃用表格未变仅新增侧边栏项；专用网络安全模型 `gpt-6.2-cyber`/`gpt-6-cyber`/`gpt-5.6-cyber`、按会话时长计费的 `GPT-Live-1.2`、纯图像模型 `GPT-Image-2.6 Sunburst`/`Flare` 及官方目录中无独立条目的 Healthcare/Legal 配置继续排除）、Claude 全球价格与目录（全部表格文本未变，仅模型总览侧边栏结构化输出导航调整）、DeepSeek 峰谷价格（`DeepSeek-V4.1-Flash-1214`）、Z.AI 最新系列价格（`GLM-5.4`）、Google Gemini 4 Standard 价格、目录与弃用日程（`Gemini Live 1`、`Gemini Live Duplex 1`、`Gemini Decision 2`、`Gemini Decision 1`、`Gemini Transcribe 1`、`Gemini Transcribe Live 1`、`Gemini Nano Banana 3`、`Gemini 4 Live`、`Gemini 4 Live Translate` 继续排除；2027-01-12 缓存写入计费预告不影响当前单价）、Moonshot AI / Kimi 内嵌 DocTable 各列与数据行、模型目录及 `kimi-k3-2-flash` 指南页（`Kimi K3.2 Flash` 仍明确标注尚未在 Kimi API 平台开放、需联系销售获取访问权限，且未列入可用 Model List，继续暂予排除；`Kimi K3.1 Pro` 与 `Kimi K3.1 Pro Highspeed` 仍为当前最新可用 Kimi API 系列且单价未变）、小米 MiMo 海外实时价格，以及 xAI 全球上下文分层与目录。最新系列范围与排除项均无变化。美元兑人民币参考汇率仍为 6.7030（美联储 H.10 于 2026-12-21 发布，观测日期为 2026-12-18）。全部 18 个官方来源（17 个常规来源及 `kimi-k3-2-flash` 指南页）均首次抓取成功。
 
