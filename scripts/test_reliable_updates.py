@@ -31,6 +31,61 @@ class ReliableUpdatesTests(unittest.TestCase):
                 self.assertEqual(fetch_sources.main(), 1)
             self.assertEqual((Path(directory) / 'good.txt').read_text(encoding='utf-8'), '价格 🎉')
             self.assertFalse((Path(directory) / 'bad.txt').exists())
+            import json
+            manifest = json.loads((Path(directory) / 'sources.json').read_text(encoding='utf-8'))
+            self.assertEqual(manifest['sources'], {
+                'good': 'https://example.org/good',
+                'bad': 'https://example.org/bad',
+            })
+            self.assertIn('error', manifest['results']['bad'])
+
+    def test_batch_fetch_reuses_previous_manifest_with_overrides_and_additions(self):
+        import json
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            prev_dir = root / 'prev'
+            cur_dir = root / 'cur'
+            prev_dir.mkdir()
+            (prev_dir / 'sources.json').write_text(json.dumps({
+                'sources': {
+                    'openai-pricing': 'https://example.org/openai-old',
+                    'fx': 'https://example.org/fx',
+                }
+            }), encoding='utf-8')
+            seen = []
+            def retrieve(url):
+                seen.append(url)
+                return f'content:{url}', dict(url=url, attempts=1, errors=[])
+            argv = [
+                'fetch_sources.py',
+                str(cur_dir),
+                '--from-previous', str(prev_dir),
+                'openai-pricing=https://example.org/openai-new',
+                'extra=https://example.org/extra',
+            ]
+            with patch('sys.argv', argv), patch('fetch_sources.fetch', side_effect=retrieve), patch('builtins.print'):
+                self.assertEqual(fetch_sources.main(), 0)
+            self.assertEqual(set(seen), {
+                'https://example.org/openai-new',
+                'https://example.org/fx',
+                'https://example.org/extra',
+            })
+            manifest = json.loads((cur_dir / 'sources.json').read_text(encoding='utf-8'))
+            self.assertEqual(manifest['sources'], {
+                'openai-pricing': 'https://example.org/openai-new',
+                'fx': 'https://example.org/fx',
+                'extra': 'https://example.org/extra',
+            })
+            self.assertEqual((cur_dir / 'fx.txt').read_text(encoding='utf-8'), 'content:https://example.org/fx')
+
+    def test_load_previous_sources_rejects_missing_or_invalid_manifest(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with self.assertRaises(ValueError):
+                fetch_sources.load_previous_sources(root)
+            (root / 'sources.json').write_text('{"sources": {"bad": "http://insecure.example"}}', encoding='utf-8')
+            with self.assertRaises(ValueError):
+                fetch_sources.load_previous_sources(root)
 
     def response(self, text):
         response = Mock()

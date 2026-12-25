@@ -12,7 +12,7 @@
 
 ## 官方来源读取
 
-- 多来源抓取使用 `python -X utf8 scripts/fetch_sources.py OUTPUT_DIR name=https://official-url ...`，避免在 PowerShell 的 `python -c` 参数中嵌套字符串或函数定义（Windows 参数传递可能移除引号并导致 SyntaxError）。需要临时解析逻辑时也先写 UTF-8 脚本再执行。批量命令有任一来源失败即返回非零；逐项核对元数据和重试记录后才能使用结果。Windows 下 `rg` 的文件通配符使用 `rg PATTERN DIRECTORY -g '*.txt'`，不将通配符拼进文件路径。
+- 多来源抓取使用 `python -X utf8 scripts/fetch_sources.py OUTPUT_DIR [--from-previous PREV_DIR] [name=https://official-url ...]`，避免在 PowerShell 的 `python -c` 参数中嵌套字符串或函数定义（Windows 参数传递可能移除引号并导致 SyntaxError）。脚本会在 `OUTPUT_DIR/sources.json` 记录本次请求的 `sources` 与抓取结果；后续运行若上一次快照目录包含 `sources.json`，可直接通过 `--from-previous PREV_DIR` 复用全部来源并按需追加或覆盖单个 `name=https://...`，无需用临时命令从旧目录反查 URL。需要临时解析逻辑时也先写 UTF-8 脚本再执行。批量命令有任一来源失败即返回非零；逐项核对元数据和重试记录后才能使用结果。Windows 下 `rg` 的文件通配符使用 `rg PATTERN DIRECTORY -g '*.txt'`，不将通配符拼进文件路径。
 
 - 新发现条目的详情链接必须从官方价格页、模型目录或文档索引中取得，不要按模型 ID 拼接 URL。OpenAI 可从 `https://developers.openai.com/api/docs/llms.txt` 找到模型目录；目录当前为 `https://developers.openai.com/api/docs/models/all.md`。价格页中的 model configuration 不一定有独立模型详情页（例如 `gpt-6-astra-law`）；需区分配置与独立 API 模型。遇到 404 不重复请求同一地址，改查官方索引及价格表；若仍不能确认收录资格，记录排除原因或待核实事项，不将该条目算作已核验的新模型。404 仍属于本次错误，不能自动 settle。
 - OpenAI 完整 Standard 长短上下文表优先直接读取 `https://developers.openai.com/api/docs/pricing.md`。网页工具不支持 `text/markdown`，不要先用它打开 `.md` 再等待失败。使用 `python -X utf8 scripts/fetch_official.py URL --output PATH` 保存到临时目录。
